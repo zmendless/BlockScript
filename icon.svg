@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BS">
-  <rect width="64" height="64" rx="14" fill="#ff4545"/>
-  <g transform="translate(6 0) skewX(-10)" fill="white">
-    <path fill-rule="evenodd" d="M9 16H23Q33 16 33 24Q33 29 28 31Q34 32 34 39Q34 48 23 48H9ZM17 22V28.5H21Q25.5 28.5 25.5 25.2T21 22ZM17 34.5V42H22Q26 42 26 38.2T22 34.5Z"/>
-    <path d="M56 18L53 24Q49 21.5 45.5 22Q42 22.3 42.5 25Q43 27 48.5 29Q57 32 56 39Q55 49 44 49Q37 49 33 45L36.5 39Q40 42.5 45 42Q48 41.7 48 39Q48 37 43 35Q34 32 35 24Q36 15 46 15Q52 15 56 18Z"/>
-  </g>
-</svg>
