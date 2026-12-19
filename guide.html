@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlockScript guide · Port a TurboWarp project</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Schibsted;src:url(type.woff2);font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:88px}
+body{margin:0;background:#080c14;color:#ced6e5;font:16px/1.72 Schibsted,system-ui,sans-serif}
+a{color:#95c8ff;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+header{position:sticky;top:0;background:#080c14fa;border-bottom:1px solid #253043;z-index:2}
+header div,main{width:min(1130px,92%);margin:auto;display:flex}
+header div{height:62px;align-items:center;gap:22px;font-size:14px}
+header a:first-child{margin-right:auto;font-size:20px;color:white;letter-spacing:-.8px;font-weight:750}
+main{gap:6%;align-items:flex-start}
+aside{position:sticky;top:63px;width:26%;height:calc(100dvh - 63px);display:flex;flex-direction:column;padding:28px 0 20px}
+nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#344156 transparent;margin-top:12px}
+input,button{font:inherit;font-size:14px;color:white;background:#111a29;border:1px solid #303e54;border-radius:9px;padding:9px 12px}
+input{width:100%}
+button{cursor:pointer;padding:4px 12px}
+button:hover,nav a:hover{background:#1b283b;text-decoration:none}
+h3,figcaption{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#99abc5}
+h3{margin:20px 10px 6px}
+nav a{display:block;font-size:14px;line-height:1.4;color:#c2ccdb;padding:7px 10px;border-radius:6px}
+nav a[aria-current]{color:#a7d6ff;background:#112746}
+article{min-width:0;flex:1;padding:28px 0 120px}
+.title{background:linear-gradient(95deg,#031639f5,#00164244),url(mandelbrot.webp) center/cover;border-radius:18px;padding:clamp(22px,4vw,48px);color:white}
+h1,h2{line-height:1.12;letter-spacing:-.04em;color:white;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,66px);margin:0}
+.title p{max-width:36ch;margin:14px 0 0;font-weight:530}
+h2{font-size:clamp(26px,3vw,35px);margin:0 0 22px}
+h2 a{color:inherit}
+section{padding:40px 0 24px;border-bottom:1px solid #273044}
+li{margin-bottom:12px;padding-left:6px}
+ol,ul{padding-left:22px}
+li::marker{color:#91caff;font-weight:700}
+code{color:#aad6ff;font-size:.94em;overflow-wrap:anywhere}
+figure{background:#0e1521;border:1px solid #273448;border-radius:14px;margin:24px 0;overflow:hidden}
+figcaption,.ref li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #273448;padding:10px 18px}
+figcaption button{font:500 13px Schibsted,system-ui;padding:6px 13px}
+pre{overflow:auto;padding:18px;margin:0;line-height:1.55}
+.ref{padding:0}
+.ref li{padding:10px 0;gap:10px;margin:0}
+small{font-size:12px;color:#acbbd0;text-align:right;flex-shrink:0}
+#jump{display:none}
+[hidden]{display:none!important}
+@media(max-width:780px){
+html{scroll-padding-top:132px}
+main{display:block}
+aside{width:100%;height:auto;background:#080c14;top:62px;padding:6px 0}
+#jump{display:block;white-space:nowrap}
+.controls{display:flex;gap:8px}
+input{min-width:0}
+nav{display:none;max-height:53dvh}
+aside.open nav{display:block;position:absolute;top:100%;margin:0;background:#080c14;width:100%;padding:8px;box-shadow:0 15px 24px #0008}
+article{padding-top:14px}
+header div{gap:12px}
+body{font-size:15px}
+}
+</style></head>
+<body>
+<header><div><a href="./">BlockScript</a><a href="./#install">Install</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></div></header>
+<main><aside>
+<div class="controls"><input type="search" aria-label="Search topics and code" placeholder="Search topics and code…"><button id="jump" aria-expanded="false" aria-controls="topics">Sections</button></div>
+<nav id="topics" aria-label="Guide sections"><h3>Getting started</h3><a href="#port-an-existing-project">Port an existing project</a>
+<a href="#map-blocks-to-text">Map blocks to text</a>
+<a href="#your-first-script">Your first script</a>
+<a href="#editor-shortcuts-and-suggestions">Editor shortcuts and suggestions</a>
+<h3>Language</h3><a href="#events-and-keyboard-controls">Events and keyboard controls</a>
+<a href="#variables-and-a-click-counter">Variables and a click counter</a>
+<a href="#scope-and-starting-values">Scope and starting values</a>
+<a href="#conditions-and-loops">Conditions and loops</a>
+<a href="#lists-and-indexing">Lists and indexing</a>
+<a href="#port-a-loop-over-a-list">Port a loop over a list</a>
+<h3>Project patterns</h3><a href="#messages-and-the-stage">Messages and the Stage</a>
+<a href="#startup-order-and-timing">Startup order and timing</a>
+<a href="#sensing-math-and-text">Sensing, math and text</a>
+<a href="#costumes-effects-and-sounds">Costumes, effects and sounds</a>
+<a href="#custom-blocks-and-reporters">Custom blocks and reporters</a>
+<a href="#worked-example--mandelbrot">Worked example · Mandelbrot</a>
+<a href="#clones">Clones</a>
+<a href="#clone-state-and-cleanup">Clone state and cleanup</a>
+<h3>Compatibility</h3><a href="#extensions-and-pen">Extensions and Pen</a>
+<a href="#missing-extensions-and-menus">Missing extensions and menus</a>
+<a href="#reading-generated-text-and-fixing-errors">Reading generated text and fixing errors</a>
+<a href="#verify-the-finished-port">Verify the finished port</a>
+<h3>Block lookup</h3><a href="#motion-blocks">Motion blocks</a>
+<a href="#looks-blocks">Looks blocks</a>
+<a href="#sound-blocks">Sound blocks</a>
+<a href="#event-blocks">Event blocks</a>
+<a href="#control-blocks">Control blocks</a>
+<a href="#sensing-blocks">Sensing blocks</a>
+<a href="#data-blocks">Data blocks</a>
+<a href="#operator-blocks">Operator blocks</a>
+<p hidden>No matches. Try “flag” or “pen”.</p></nav>
+</aside>
+<article><div class="title"><h1>BlockScript guide</h1><p>Bring a TurboWarp project into Text, edit its scripts and check the result in blocks.</p></div>
+<section id="port-an-existing-project"><h2><a href="#port-an-existing-project">Port an existing project</a></h2><p>Start with a copy of the original .sb3. Open it in TurboWarp and run it once before changing anything. Note the starting scene, the keys you press and one result you can reproduce, such as the score after a single hit. Save that copy under a new name.</p><ol><li>Select the Stage, then Text. BlockScript translates the selected target automatically. A target is the Stage or one sprite. You can open just one sprite in Text and leave the rest in blocks.</li><li>Read the Stage declarations and startup scripts. Write down which broadcasts start the game, which lists hold data and which variables other sprites read. Keep the extensions, costumes, sounds and project settings in the original project.</li><li>Pick one sprite. Switch between Code and Text to match each event to its stack. Find its custom blocks before moving any calls. Keep the entire target in the editor when making a change.</li><li>Change one visible value, such as a wait time. Press Ctrl/⌘ + Enter, switch to Code and inspect the edited block. Click the green flag and repeat your baseline test.</li><li>Apply each edited target separately. Save a new .sb3, reopen it and test again. Keep a separate text copy if you care about formatting or source comments.</li></ol><p>The Text tab edits the selected target in place. Pasting a short example over existing text can remove other scripts and declarations. Use an empty sprite for the examples below. A whole-project text export can include stage and sprite wrappers, but it does not replace your asset archive.</p></section>
+<section id="map-blocks-to-text"><h2><a href="#map-blocks-to-text">Map blocks to text</a></h2><p>Read a stack from the top down. An event hat becomes an <code>on</code> line. A command gets its own line. The mouth of a C-shaped block becomes a pair of braces. A round input takes a value or reporter. A pointed input takes a condition.</p><p>For example, put a repeat under the green flag, put a touching test inside the repeat and put movement after the test. The closing brace before the move keeps movement inside the loop but outside the condition.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on flag {
+    repeat 10 {
+        if touching(mouse) {
+            say "Found you!"
+        }
+        move 5 steps
+    }
+}</code></pre></figure><p>To check the spelling of a block, drag one onto a spare sprite in Code. Choose the same dropdown option and plug in the same kind of input as the original. Open Text and compare the result. A detached stack appears inside <code>loose</code> and will need an event to run on the flag.</p></section>
+<section id="your-first-script"><h2><a href="#your-first-script">Your first script</a></h2><p>Select a new sprite and open Text. Each example here is a complete snippet for a sprite unless marked Stage. Try one at a time. Apply replaces the selected target’s scripts and declarations, so use a spare sprite or save a copy first.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on flag {
+    go to x: 0 y: 0
+    repeat 4 {
+        move 50 steps
+        turn right 90
+        wait 0.3
+    }
+    say "Back home!" for 2 secs
+}</code></pre></figure><p>Click the green flag to apply and run. The sprite walks a square. Change 50 to 100 to double the side length. Click Code to see the blocks.</p><p>Write one command per line or separate commands with semicolons. Trailing semicolons are optional and stay where you typed them. Semicolons in quoted text and names stay intact. Braces group the blocks inside a script or loop. Indent the contents to see where each group ends. Leave out the outer <code>sprite</code> and <code>stage</code> wrappers used in project files.</p></section>
+<section id="editor-shortcuts-and-suggestions"><h2><a href="#editor-shortcuts-and-suggestions">Editor shortcuts and suggestions</a></h2><p>Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device. Indentation changes affect new lines without rewriting your source.</p><p>Enable Auto green flag to apply the selected draft and restart the whole project after your last edit. Run delay defaults to 800 ms. Enter any whole number from 100 to 60000 milliseconds. Empty drafts and compilation errors prevent automatic runs. The option starts off for each project. Leave it off for expensive renders if you prefer to run them manually.</p><p>After a typing pause (250 ms by default), the bottom bar shows errors and warnings with line numbers. Checking your draft leaves the project untouched. Fix the error and the bar updates automatically.</p><p>Use Ctrl + Left or Right to skip words. Hold Shift as well to select words. Ctrl + L selects a line, Ctrl + / toggles comments, Ctrl + D selects the next match and Alt + Up or Down moves a line.</p><p>Type <code>on f</code> and press Tab to insert an <code>on flag</code> script. Start typing a command or press <code>Ctrl + Space</code> to see suggestions. Use the arrow keys to choose, Tab or Enter to insert, and Tab to move between inputs. Escape closes suggestions. The defaults are 20 px and four spaces per indent. Double-click a word to select it. Drag to select text without moving it. Use Ctrl + mouse wheel or Alt + plus or minus to change font size and Alt + 0 to reset. Press F1 for this guide and Escape to close it. Alt + R reloads from blocks after confirming draft removal.</p><p>The green flag applies the selected target’s draft before running. If there is an error, fix it and press the flag again. Apply other sprites’ drafts separately. Use Ctrl/⌘ + Enter to apply without starting the project.</p></section>
+<section id="events-and-keyboard-controls"><h2><a href="#events-and-keyboard-controls">Events and keyboard controls</a></h2><p>Each <code>on</code> starts a separate script. Click the sprite to reset it. Hold an arrow key to move continuously, or press space to speak.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on click {
+    go to x: 0 y: 0
+}
+
+on key "space" {
+    say "Ready!" for 1 secs
+}
+
+on flag {
+    forever {
+        if key_pressed("right arrow") { change x by 5 }
+        if key_pressed("left arrow") { change x by -5 }
+    }
+}</code></pre></figure></section>
+<section id="variables-and-a-click-counter"><h2><a href="#variables-and-a-click-counter">Variables and a click counter</a></h2><p>Declare variables outside scripts. Use <code>=</code> to assign, <code>+=</code> to add and <code>-=</code> to subtract. The declaration keeps its original value during this session. Running a script can change the live value without rewriting your text. Reset it inside <code>on flag</code> if you want a fresh start every run.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>var clicks = 0
+
+on flag {
+    clicks = 0
+    show variable clicks
+}
+
+on click {
+    clicks += 1
+    if clicks == 5 {
+        say "High five!"
+    } else {
+        say join("Clicks: ", clicks)
+    }
+}</code></pre></figure><p>Sprite variables belong to that sprite. Declare <code>var score = 0</code> on the Stage to share it. Sprites can then read and change score without declaring it again. Use backticks around unusual names, as in <code>var `high score` = 0</code>. Use double quotes for literal text.</p></section>
+<section id="scope-and-starting-values"><h2><a href="#scope-and-starting-values">Scope and starting values</a></h2><p>A Stage variable is shared. A sprite variable belongs to the sprite and each clone gets its own copy. When moving scripts to another sprite, recreate the sprite-only declarations there. For shared data, apply the Stage declaration first. Check every reader before renaming or removing shared data.</p><p>A declaration describes stored data. If a render ends with <code>i</code> equal to 100, saving and reopening can show <code>var i = 100</code>. Put <code>i = 0</code> at the start of the calculation to reset it on every call. Reset a high score only when you mean to erase it.</p><p>Use a parameter for an input. Use a sprite variable for working data shared across scripts. Use <code>let</code> inside a function for a temporary name. It compiles to sprite storage, so a name like <code>var `draw.row` = 0</code> can appear after conversion. Two simultaneous calls on the same sprite can overwrite that storage. Recursive calls need their own inputs or an explicit list used as a stack.</p><p>A parameter named <code>x</code> hides a variable named <code>x</code>. In an expression, <code>var x</code> reads the hidden variable. If a variable is named <code>timer</code>, use <code>timer()</code> for the sensing reporter. Keep generated backticks around names containing spaces, punctuation or keywords. Double quotes produce a string instead.</p></section>
+<section id="conditions-and-loops"><h2><a href="#conditions-and-loops">Conditions and loops</a></h2><p>Use <code>==</code> to compare values. Other comparisons are <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>. Combine conditions with <code>and</code>, <code>or</code> and <code>not</code>. Use parentheses to group calculations.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>var seconds = 3
+
+on flag {
+    seconds = 3
+    while seconds &gt; 0 {
+        say seconds
+        wait 1
+        seconds -= 1
+    }
+    say "Click anywhere"
+    wait until mouse_down
+    say "Go!"
+}</code></pre></figure><p>A <code>while</code> loop runs as long as its condition is true. A <code>repeat until</code> loop runs while its condition is false. Use <code>forever</code> for continuous updates, <code>stop this script</code> to end one stack or <code>stop all</code> to end the project.</p></section>
+<section id="lists-and-indexing"><h2><a href="#lists-and-indexing">Lists and indexing</a></h2><p>The first item has index 1. This example records five dice rolls, then says the first one.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>list rolls = []
+
+on flag {
+    delete all of rolls
+    repeat 5 {
+        add random(1, 6) to rolls
+    }
+    show list rolls
+    say rolls[1]
+}</code></pre></figure><p>Use <code>rolls[1] = 6</code> to replace the first item, <code>delete 1 of rolls</code> to remove it and <code>insert 4 at 1 of rolls</code> to insert before it. Read the count with <code>length(rolls)</code> or test membership with <code>contains(rolls, 6)</code>.</p></section>
+<section id="port-a-loop-over-a-list"><h2><a href="#port-a-loop-over-a-list">Port a loop over a list</a></h2><p>A common stack sets an index to 1, reads an item, then increments the index. Keep the increment inside the loop. This script should say 12. An empty list should give 0.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>list samples = [3, 4, 5]
+var total = 0
+var i = 1
+
+on flag {
+    total = 0
+    i = 1
+    repeat length(samples) {
+        total += samples[i]
+        i += 1
+    }
+    say total
+}</code></pre></figure><p>Use <code>index_of(4, samples)</code> to find the first matching item. It returns 2 here and 0 for a missing item. When deleting items, work backwards or keep the index still after a deletion. The next item slides into the same position. Keep large imported lists in the project and check their lengths before and after edits.</p></section>
+<section id="messages-and-the-stage"><h2><a href="#messages-and-the-stage">Messages and the Stage</a></h2><p>Stage example. Select Stage before opening Text. This resets a shared variable and sends a message.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>var score = 0
+
+on flag {
+    score = 0
+    broadcast "start" and wait
+}</code></pre></figure><p>Sprite example. Add this to a sprite after applying the Stage example. The message names must match.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on broadcast "start" {
+    score += 1
+    say score for 1 secs
+}</code></pre></figure><p>With <code>and wait</code>, the sender waits for the receiving scripts to finish. Leave it off to continue immediately. The Stage can change backdrops, play sounds and send messages. Put motion and speech on sprites.</p></section>
+<section id="startup-order-and-timing"><h2><a href="#startup-order-and-timing">Startup order and timing</a></h2><p>The two scripts above should say 1 on each run. If both used <code>on flag</code>, the sprite could read the score before the Stage reset it. Put setup in one place and send a message when it finishes.</p><p>Use <code>broadcast "start"</code> to continue immediately. Add <code>and wait</code> when the next command needs the receivers to finish. A receiver with a forever loop can keep the sender waiting indefinitely. Check clones too, since they can receive the same message.</p><p>When a port runs at the wrong speed, compare the original project’s frame rate, turbo mode and custom block refresh settings. A loop counting frames behaves differently from a timer measured in seconds.</p></section>
+<section id="sensing-math-and-text"><h2><a href="#sensing-math-and-text">Sensing, math and text</a></h2><p>Reporters give you a value to put inside another block. Some are single words like <code>answer</code>, <code>timer</code>, <code>mouse_x</code> and <code>x_position</code>. Others take inputs in parentheses.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on flag {
+    ask "What is your name?" and wait
+    say join("Hello, ", answer) for 2 secs
+    repeat until touching(edge) {
+        move random(1, 10) steps
+    }
+    say round(x_position)
+}</code></pre></figure><p>Use <code>+ - * / %</code> for arithmetic. The remainder operator <code>%</code> makes <code>7 % 3</code> equal 1. Try <code>abs(-5)</code>, <code>sqrt(81)</code>, <code>letter(1, "cat")</code>, <code>length("cat")</code>, <code>distance_to(mouse)</code> or <code>touching("Sprite2")</code>.</p></section>
+<section id="costumes-effects-and-sounds"><h2><a href="#costumes-effects-and-sounds">Costumes, effects and sounds</a></h2><p>Add assets in the Costumes and Sounds tabs first. Replace the quoted names with the exact names shown there.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on click {
+    switch costume to "costume1"
+    set size to 100
+    start sound "Meow"
+    repeat 10 {
+        change ghost effect by 10
+        wait 0.1
+    }
+    clear graphic effects
+}</code></pre></figure><p>Use <code>next costume</code> to animate, <code>hide</code> and <code>show</code> for visibility, or <code>play sound "Meow" until done</code> to wait for playback.</p></section>
+<section id="custom-blocks-and-reporters"><h2><a href="#custom-blocks-and-reporters">Custom blocks and reporters</a></h2><p>Define a command with <code>func</code> and call it by name. Custom blocks normally run without screen refresh. Add <code>nowarp</code> to let the screen update during the block.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>func walk(steps) nowarp {
+    repeat steps {
+        move 5 steps
+        wait 0.05
+    }
+}
+
+func double(n): value {
+    return n * 2
+}
+
+func positive(n): bool {
+    return n &gt; 0
+}
+
+on flag {
+    if positive(3) {
+        walk(double(3))
+    }
+}</code></pre></figure><p>Here <code>double(3)</code> gives 6 and <code>positive(3)</code> gives true. Use <code>: value</code> for a round reporter and <code>: bool</code> for a pointed condition. Parameters are read-only. A local such as <code>let step = 5</code> becomes a shared sprite variable named after the function and local. Avoid locals in recursive functions.</p></section>
+<section id="worked-example--mandelbrot"><h2><a href="#worked-example--mandelbrot">Worked example · Mandelbrot</a></h2><p>Start with a single point before drawing a whole image. This reporter counts iterations until a point escapes a circle of radius 2. It returns -1 if the point stays inside for 100 iterations.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>var zx = 0
+var zy = 0
+var nextX = 0
+var i = 0
+
+func escape(cx, cy): value {
+    zx = 0
+    zy = 0
+    i = 0
+    repeat 100 {
+        nextX = zx * zx - zy * zy + cx
+        zy = 2 * zx * zy + cy
+        zx = nextX
+        i += 1
+        if zx * zx + zy * zy &gt; 4 {
+            return i
+        }
+    }
+    return -1
+}
+
+on flag {
+    say escape(0, 0) for 1 secs
+    say escape(1, 0)
+}</code></pre></figure><p>Expect -1, then 3. For the second point the real part goes from 0 to 1, then 2, then 5. The strict <code>&gt;</code> matters. Using <code>&gt;=</code> would stop at 2. Save the new x value separately so both calculations use the previous coordinates.</p><p>To draw the result, load Pen and test one row. Convert stage pixels to inputs with expressions like <code>x_position * zoom - centerX</code> after declaring your scale and offset. Lift the pen before moving back to the left edge. A 480 by 360 image can take over 17 million iterations. Keep the point calculation fast, use a <code>nowarp</code> outer loop and yield between rows. Leave Auto green flag off while tuning it.</p></section>
+<section id="clones"><h2><a href="#clones">Clones</a></h2><p>Click the original sprite to create a temporary copy. The clone moves to a random position and removes itself.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on click {
+    create clone of myself
+}
+
+on clone {
+    go to random
+    wait 1
+    delete this clone
+}</code></pre></figure></section>
+<section id="clone-state-and-cleanup"><h2><a href="#clone-state-and-cleanup">Clone state and cleanup</a></h2><p>Set sprite-only values before creating a clone when the clone needs a starting position, speed or ID. The clone inherits those values at creation. A Stage variable used as an ID would change for every clone when the next one spawns.</p><p>Test with two clones that move at different speeds. If both change together, check variable scope. If later clones stop appearing, check that every exit path reaches <code>delete this clone</code>. Hiding a clone leaves its scripts running.</p></section>
+<section id="extensions-and-pen"><h2><a href="#extensions-and-pen">Extensions and Pen</a></h2><p>Load Pen in TurboWarp first. In Text, use the extension ID, a dot and the block’s internal name. Put arguments in the order they appear on the block.</p><figure><figcaption>BlockScript<button>Copy</button></figcaption><pre><code>on flag {
+    pen.clear()
+    pen.penDown()
+    repeat 4 {
+        move 60 steps
+        turn right 90
+    }
+    pen.penUp()
+}</code></pre></figure><p>To look up an unfamiliar block, build a small script in Code and open Text to see its spelling. The editor reads loaded extension definitions automatically. Some custom blocks may be unsupported.</p></section>
+<section id="missing-extensions-and-menus"><h2><a href="#missing-extensions-and-menus">Missing extensions and menus</a></h2><p>If a project cannot open as text, keep the original blocks. Identify the affected sprite and the extension named in the error. Check that the original extension is present and trusted before loading it. An unknown extension URL can run someone else’s code.</p><p>The editor reads definitions from the running TurboWarp project. An offline converter may lack the same definitions. Try a single block in a copy of the project. Keep the generated extension ID, capitalization and input order. If that block still fails, keep the affected target in Code and report the block name and a minimal example.</p><p>Dropdowns can look like ordinary strings. For example, <code>go to mouse</code> selects the pointer, while <code>go to "mouse"</code> refers to a sprite named mouse. Check exact costume, backdrop, message and sound names after moving a stack.</p><p>A custom block defined with My Blocks belongs to one target. Copy its definition with its callers. Keep the generated parameter order, boolean inputs and return shape. An extension call such as <code>pen.clear()</code> instead needs the matching extension loaded.</p></section>
+<section id="reading-generated-text-and-fixing-errors"><h2><a href="#reading-generated-text-and-fixing-errors">Reading generated text and fixing errors</a></h2><ul><li>Script positions stay hidden in Text. Arrange scripts in Code before editing.</li><li><code>loose { move 10 steps }</code> is a stack without an event. Click the stack in Code to run it.</li><li><code>#</code> starts a comment. Apply keeps your original source in this session, including comments and blank lines. Editing blocks directly can rebuild the text. A saved .sb3 stores Scratch blocks and current values, so keep a separate text copy for exact formatting across sessions.</li><li>If Apply reports a line, check for a missing closing brace, quote or word. Write <code>move 10 steps</code> in full.</li><li>If a name is unknown, check spelling, declaration and scope. Quote messages like <code>say "hello"</code> and leave variables unquoted like <code>say clicks</code>.</li><li>If the underlying blocks changed, copy your draft before pressing Alt + R. Reload discards the draft. Only applied blocks are saved with the project.</li></ul></section>
+<section id="verify-the-finished-port"><h2><a href="#verify-the-finished-port">Verify the finished port</a></h2><ul><li>Start twice. Check resets, saved data, initial costumes, visibility and pen marks.</li><li>Try each input, including holding a key, clicking a clone and switching backdrops. Compare the order of events with your original.</li><li>Check first and last list items, empty lists, zero values and boundary comparisons. Test custom reporters separately before putting them back inside a large loop.</li><li>Inspect Code for detached stacks and missing inputs. Compare the Stage and each changed sprite. Undo in Text changes the draft. Apply it again to update the blocks.</li><li>Save, close and reopen the copy. Confirm that extensions load, assets play and the same input still produces the expected result. Keep the original until that check passes.</li></ul></section>
+<section id="motion-blocks"><h2><a href="#motion-blocks">Motion blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>move &lt;steps&gt; steps</code><small>command · sprite only</small></li><li><code>turn right &lt;degrees&gt;</code><small>command · sprite only</small></li><li><code>turn left &lt;degrees&gt;</code><small>command · sprite only</small></li><li><code>go to x: &lt;x&gt; y: &lt;y&gt;</code><small>command · sprite only</small></li><li><code>go to &lt;to&gt;</code><small>command · sprite only</small></li><li><code>glide &lt;secs&gt; secs to x: &lt;x&gt; y: &lt;y&gt;</code><small>command · sprite only</small></li><li><code>glide &lt;secs&gt; secs to &lt;to&gt;</code><small>command · sprite only</small></li><li><code>point in direction &lt;direction&gt;</code><small>command · sprite only</small></li><li><code>point towards &lt;towards&gt;</code><small>command · sprite only</small></li><li><code>change x by &lt;dx&gt;</code><small>command · sprite only</small></li><li><code>set x to &lt;x&gt;</code><small>command · sprite only</small></li><li><code>change y by &lt;dy&gt;</code><small>command · sprite only</small></li><li><code>set y to &lt;y&gt;</code><small>command · sprite only</small></li><li><code>if on edge, bounce</code><small>command · sprite only</small></li><li><code>set rotation style &lt;style&gt;</code><small>command · sprite only</small></li><li><code>x_position</code><small>value · sprite only</small></li><li><code>y_position</code><small>value · sprite only</small></li><li><code>direction</code><small>value · sprite only</small></li></ul></section>
+<section id="looks-blocks"><h2><a href="#looks-blocks">Looks blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>say &lt;message&gt; for &lt;secs&gt; secs</code><small>command · sprite only</small></li><li><code>say &lt;message&gt;</code><small>command · sprite only</small></li><li><code>think &lt;message&gt; for &lt;secs&gt; secs</code><small>command · sprite only</small></li><li><code>think &lt;message&gt;</code><small>command · sprite only</small></li><li><code>switch costume to &lt;costume&gt;</code><small>command · sprite only</small></li><li><code>next costume</code><small>command · sprite only</small></li><li><code>switch backdrop to &lt;backdrop&gt;</code><small>command</small></li><li><code>next backdrop</code><small>command</small></li><li><code>change size by &lt;change&gt;</code><small>command · sprite only</small></li><li><code>set size to &lt;size&gt;</code><small>command · sprite only</small></li><li><code>change &lt;effect&gt; effect by &lt;change&gt;</code><small>command</small></li><li><code>set &lt;effect&gt; effect to &lt;value&gt;</code><small>command</small></li><li><code>clear graphic effects</code><small>command</small></li><li><code>show</code><small>command · sprite only</small></li><li><code>hide</code><small>command · sprite only</small></li><li><code>go to &lt;front_back&gt; layer</code><small>command · sprite only</small></li><li><code>go &lt;forward_backward&gt; &lt;num&gt; layers</code><small>command · sprite only</small></li><li><code>costume_number</code><small>value · sprite only</small></li><li><code>costume_name</code><small>value · sprite only</small></li><li><code>backdrop_number</code><small>value</small></li><li><code>backdrop_name</code><small>value</small></li><li><code>size</code><small>value · sprite only</small></li></ul></section>
+<section id="sound-blocks"><h2><a href="#sound-blocks">Sound blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>play sound &lt;sound_menu&gt; until done</code><small>command</small></li><li><code>start sound &lt;sound_menu&gt;</code><small>command</small></li><li><code>stop all sounds</code><small>command</small></li><li><code>change &lt;effect&gt; sound effect by &lt;value&gt;</code><small>command</small></li><li><code>set &lt;effect&gt; sound effect to &lt;value&gt;</code><small>command</small></li><li><code>clear sound effects</code><small>command</small></li><li><code>change volume by &lt;volume&gt;</code><small>command</small></li><li><code>set volume to &lt;volume&gt;</code><small>command</small></li><li><code>volume</code><small>value</small></li></ul></section>
+<section id="event-blocks"><h2><a href="#event-blocks">Event blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>broadcast &lt;broadcast_input&gt; and wait</code><small>command</small></li><li><code>broadcast &lt;broadcast_input&gt;</code><small>command</small></li></ul></section>
+<section id="control-blocks"><h2><a href="#control-blocks">Control blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>wait &lt;duration&gt;</code><small>command</small></li><li><code>wait until &lt;condition&gt;</code><small>command</small></li><li><code>repeat &lt;times&gt; &lt;substack&gt;</code><small>command</small></li><li><code>repeat until &lt;condition&gt; &lt;substack&gt;</code><small>command</small></li><li><code>forever &lt;substack&gt;</code><small>command</small></li><li><code>stop all</code><small>command</small></li><li><code>stop this script</code><small>command</small></li><li><code>return</code><small>command</small></li><li><code>stop other scripts</code><small>command</small></li><li><code>create clone of &lt;clone_option&gt;</code><small>command</small></li><li><code>delete this clone</code><small>command · sprite only</small></li></ul></section>
+<section id="sensing-blocks"><h2><a href="#sensing-blocks">Sensing blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>ask &lt;question&gt; and wait</code><small>command</small></li><li><code>reset timer</code><small>command</small></li><li><code>set drag mode &lt;drag_mode&gt;</code><small>command · sprite only</small></li><li><code>answer</code><small>value</small></li><li><code>timer</code><small>value</small></li><li><code>mouse_x</code><small>value</small></li><li><code>mouse_y</code><small>value</small></li><li><code>mouse_down</code><small>condition</small></li><li><code>loudness</code><small>value</small></li><li><code>username</code><small>value</small></li><li><code>days_since_2000</code><small>value</small></li><li><code>touching(&lt;touchingobjectmenu&gt;)</code><small>condition · sprite only</small></li><li><code>key_pressed(&lt;key_option&gt;)</code><small>condition</small></li><li><code>distance_to(&lt;distancetomenu&gt;)</code><small>value · sprite only</small></li><li><code>current(&lt;currentmenu&gt;)</code><small>value</small></li><li><code>touching_color(&lt;color&gt;)</code><small>condition · sprite only</small></li><li><code>color_touching_color(&lt;color&gt;, &lt;color2&gt;)</code><small>condition · sprite only</small></li><li><code>of(&lt;property&gt;, &lt;object&gt;)</code><small>value</small></li></ul></section>
+<section id="data-blocks"><h2><a href="#data-blocks">Data blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>show variable &lt;variable&gt;</code><small>command</small></li><li><code>hide variable &lt;variable&gt;</code><small>command</small></li><li><code>show list &lt;list&gt;</code><small>command</small></li><li><code>hide list &lt;list&gt;</code><small>command</small></li><li><code>add &lt;item&gt; to &lt;list&gt;</code><small>command</small></li><li><code>delete all of &lt;list&gt;</code><small>command</small></li><li><code>delete &lt;index&gt; of &lt;list&gt;</code><small>command</small></li><li><code>insert &lt;item&gt; at &lt;index&gt; of &lt;list&gt;</code><small>command</small></li><li><code>replace item &lt;index&gt; of &lt;list&gt; with &lt;item&gt;</code><small>command</small></li><li><code>index_of(&lt;item&gt;, &lt;list&gt;)</code><small>value</small></li><li><code>length(&lt;list&gt;)</code><small>value</small></li><li><code>contains(&lt;list&gt;, &lt;item&gt;)</code><small>condition</small></li></ul></section>
+<section id="operator-blocks"><h2><a href="#operator-blocks">Operator blocks</a></h2><p>Replace each bracketed input, including the brackets. Use quotes for literal text and leave variable names unquoted.</p><ul class="ref"><li><code>random(&lt;from&gt;, &lt;to&gt;)</code><small>value</small></li><li><code>join(&lt;string1&gt;, &lt;string2&gt;)</code><small>value</small></li><li><code>letter(&lt;letter&gt;, &lt;string&gt;)</code><small>value</small></li><li><code>round(&lt;num&gt;)</code><small>value</small></li><li><code>abs(&lt;num&gt;)</code><small>value</small></li><li><code>floor(&lt;num&gt;)</code><small>value</small></li><li><code>ceiling(&lt;num&gt;)</code><small>value</small></li><li><code>sqrt(&lt;num&gt;)</code><small>value</small></li><li><code>sin(&lt;num&gt;)</code><small>value</small></li><li><code>cos(&lt;num&gt;)</code><small>value</small></li><li><code>tan(&lt;num&gt;)</code><small>value</small></li><li><code>asin(&lt;num&gt;)</code><small>value</small></li><li><code>acos(&lt;num&gt;)</code><small>value</small></li><li><code>atan(&lt;num&gt;)</code><small>value</small></li><li><code>ln(&lt;num&gt;)</code><small>value</small></li><li><code>log(&lt;num&gt;)</code><small>value</small></li><li><code>exp(&lt;num&gt;)</code><small>value</small></li><li><code>pow10(&lt;num&gt;)</code><small>value</small></li><li><code>length(&lt;string&gt;)</code><small>value</small></li><li><code>contains(&lt;string1&gt;, &lt;string2&gt;)</code><small>condition</small></li></ul></section>
+
+<p><a href="#">Back to top ↑</a></p></article></main>
+<script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const links=all('nav a'),sections=all('section'),search=q('input'),aside=q('aside')
+function openMenu(open){
+ aside.classList.toggle('open',open)
+ q('#jump').setAttribute('aria-expanded',String(open))
+ q('#jump').textContent=open?'Close':'Sections'
+}
+q('#jump').onclick=()=>openMenu(!aside.classList.contains('open'))
+q('nav').onclick=e=>{if(e.target.closest('a')) openMenu(false)}
+function filter(){
+ const term=search.value.trim().toLowerCase()
+ links.forEach((a,i)=>a.hidden=!sections[i].textContent.toLowerCase().includes(term))
+ q('nav p').hidden=links.some(a=>!a.hidden)
+ all('nav h3').forEach(h=>h.hidden=!!term)
+ openMenu(true)
+}
+search.oninput=filter
+search.onfocus=()=>openMenu(true)
+search.onkeydown=e=>{
+ if(e.key==='Enter')links.find(a=>!a.hidden)?.click()
+ if(e.key==='Escape'){search.value='';filter();openMenu(false);search.blur()}
+}
+function active(){
+ let idx=sections.findLastIndex(s=>s.getBoundingClientRect().top<=145)
+ if(innerHeight+scrollY>=document.body.offsetHeight-2)idx=sections.length-1
+ const a=links[Math.max(idx,0)]
+ if(a.hasAttribute('aria-current'))return
+ q('nav [aria-current]')?.removeAttribute('aria-current')
+ a.setAttribute('aria-current','location')
+ const nav=q('nav'),r=a.getBoundingClientRect(),b=nav.getBoundingClientRect()
+ if(!search.value&&(r.top<b.top||r.bottom>b.bottom))nav.scrollTop+=r.top-b.top-b.height/2
+}
+addEventListener('scroll',active,{passive:true});active()
+for(const btn of all('figure button'))btn.onclick=async()=>{
+ const code=btn.closest('figure').querySelector('code')
+ try{await navigator.clipboard.writeText(code.textContent);btn.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);btn.textContent='Ctrl/⌘ + C'}
+ setTimeout(()=>btn.textContent='Copy',1800)
+}
+</script></body></html>

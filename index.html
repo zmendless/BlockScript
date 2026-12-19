@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .art{position:absolute;inset:0;z-index:-2;background:url(mandelbrot.webp) center/cover}
 .intro:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#041431a6,transparent 70%),linear-gradient(transparent 60%,#02102655);z-index:-1}
 nav{position:absolute;top:25px;left:50%;transform:translateX(-50%);padding:5px;gap:2px;border-radius:50px;background:#06143473;box-shadow:inset 0 0 0 1px #ffffff38,0 4px 22px #03172b36;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-nav a,.actions a{color:white;text-decoration:none;font-size:14px;font-weight:580;padding:7px 19px;border-radius:32px}
+nav a,.actions a{white-space:nowrap;color:white;text-decoration:none;font-size:14px;font-weight:580;padding:7px 19px;border-radius:32px}
 nav a:hover,.actions .guide:hover{background:#ffffff29}
 h1{font-size:clamp(52px,10vw,148px);line-height:1;letter-spacing:-.052em;padding-right:.06em;font-weight:800;color:white;text-shadow:0 6px 30px #031a4c42}
 .intro p{margin:20px auto 26px;max-width:36ch;line-height:1.4;font-size:clamp(17px,1.6vw,22px);font-weight:510;letter-spacing:-.022em;color:white;text-wrap:balance}
@@ -38,7 +38,7 @@ figcaption{margin:0 0 14px;font-size:14px;color:var(--muted)}
 button{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:none;border:0;padding:6px 20px;border-radius:26px}
 button[aria-pressed=true]{background:#364661;color:white}
 button:hover{color:white}
-#install{margin:88px auto 74px;width:min(740px,90%)}
+
 h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;font-weight:770;line-height:1.1}
 #install>p{margin:14px 0 32px;color:var(--muted)}
 details{border-top:1px solid var(--rule);padding:20px 0}
@@ -64,22 +64,63 @@ h1{font-size:15vw}
 .intro p{max-width:29ch;margin:18px auto 24px;font-size:16px}
 .actions{gap:7px}
 .actions a{font-size:13px;padding:12px 14px}
-nav a{padding:6px 14px;font-size:13px}
+nav a{padding:6px 10px;font-size:13px}
 figure{margin-top:28px;width:94%}
 #full,#shot{border-radius:10px}
-#install{margin:56px auto}
+
 figcaption{font-size:13px;gap:6px}
 button{padding:5px 13px}
 footer{gap:10px}
+}
+#install{margin:96px auto 80px;width:min(1060px,90%)}
+#install>h2,#install>p{text-align:center;text-wrap:balance}
+#install>p{margin-bottom:22px}
+.paths{width:fit-content;margin:0 auto 48px;font-size:15px}
+.paths button{padding:10px 24px;color:var(--muted)}
+.paths button[aria-pressed=true]{background:#335a8e;color:white}
+.walk:not([hidden]),.try{display:grid;grid-template-columns:1.24fr 1fr;gap:7%;align-items:center}
+.walk h3,.try h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.15;margin:0}
+.walk p,.try p{color:var(--muted);margin:10px 0}
+.walk ol{padding:0;list-style:none;counter-reset:steps;margin:32px 0 0}
+.walk li{position:relative;margin:0 0 25px;padding:0 0 0 48px;counter-increment:steps}
+.walk li:last-child{margin-bottom:0}
+.walk li:before{content:counter(steps);position:absolute;left:0;top:-2px;display:grid;place-items:center;background:#132742;color:#a6d1ff;border:1px solid #234269;width:31px;height:31px;border-radius:50%;font-size:15px;font-weight:650}
+.walk strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.walk em{font-size:13px;color:var(--muted);margin-left:6px;font-style:normal;font-weight:450}
+.walk code,.help code{color:#c0dcff}
+aside img{width:100%;height:auto;display:block;border-radius:12px}
+.walk aside p{font-size:14px;margin:16px 0 0}
+.filemap,.sample{border:1px solid #2b3c52;border-radius:16px;background:#0e1725;padding:clamp(20px,3vw,38px)}
+.filemap small,.transfer{color:var(--muted);font-size:14px}
+.folder{margin:12px 0;font-weight:650}
+.folder:before{content:"";display:inline-block;width:21px;height:15px;border-radius:2px;background:#72aeef;box-shadow:-3px -5px 0 -3px #72aeef;margin-right:12px}
+.filemap code{margin-left:10px;border-left:1px solid #506985;padding-left:22px}
+.transfer{margin:24px 0 14px;padding-top:20px;border-top:1px solid var(--rule)}
+.try{margin:66px 0 48px;padding-top:54px;border-top:1px solid var(--rule)}
+.sample{position:relative;background:#121314}
+#copy{position:absolute;right:12px;top:12px;font-size:13px;background:#273243;padding:5px 12px}
+pre{margin:0;font:18px/1.65 monospace;color:#ffdf75}
+pre span,pre i{color:#92caff;font-style:normal}
+pre b{color:#e6dda2;font-weight:400}
+.help{max-width:810px;margin:auto}
+@media(max-width:800px){
+.walk:not([hidden]),.try{grid-template-columns:1fr;gap:26px}
+.walk aside{max-width:460px;margin:auto}
+#install{margin:64px auto 54px}
+.paths{margin-bottom:32px}
+.paths button{padding:9px 16px}
+.walk li{padding-left:41px}
+.walk strong{font-size:17px}
+.try{margin:44px 0 24px;padding-top:38px}
 }
 </style>
 <main>
 <div class="intro">
 <div class="art" aria-hidden="true"></div>
-<nav><a href="#preview">Preview</a><a href="#install">Install</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></nav>
+<nav><a href="#preview">Preview</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></nav>
 <h1>BlockScript</h1>
 <p>Write code in TurboWarp and switch between text and blocks.</p>
-<div class="actions"><a class="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download v0.2.0</a><a class="guide" href="https://github.com/zmendless/BlockScript/blob/main/GUIDE.md">Read guide</a></div>
+<div class="actions"><a class="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download v0.2.0</a><a class="guide" href="#install">How to install</a></div>
 </div>
 <figure id="preview">
 <figcaption>
@@ -90,24 +131,62 @@ footer{gap:10px}
 </figure>
 <section id="install">
 <h2>Install BlockScript</h2>
-<p>Extract the ZIP and choose where you want the Text tab.</p>
-<details open>
-<summary>One project</summary>
+<p>Choose where you want the Text tab. Both options use the same ZIP.</p>
+<div class="switch paths" role="group" aria-label="Installation type">
+<button data-path="project" aria-pressed="true" aria-controls="project">One project</button>
+<button data-path="desktop" aria-pressed="false" aria-controls="desktop">Whole app</button>
+</div>
+<div class="walk" id="project">
+<div>
+<h3>One project</h3>
+<p>Use this in the browser or in TurboWarp Desktop.</p>
 <ol>
-<li>In <a href="https://turbowarp.org/editor">TurboWarp</a>, open <b>Add Extension → Custom Extension → Files</b>.</li>
-<li>Choose <code>One project/blockscript.js</code>. Enable <b>Run without sandbox</b> only if you trust the file. BlockScript needs access to the editor and your project.</li>
-<li>To keep it in the project, choose <b>Settings → BlockScript → Installation → Save with this project</b> and save the .sb3. People opening it will need to approve the extension.</li>
+<li><strong>Download and extract the ZIP.</strong><a href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip">Download BlockScript v0.2.0</a>, unzip it and open the <code>One project</code> folder.</li>
+<li><strong>Open your project in TurboWarp.</strong>Click <b>Add Extension</b> in the lower left of the <a href="https://turbowarp.org/editor" target="_blank" rel="noopener">editor</a>. Choose <b>Custom Extension</b>, then <b>Files</b>.</li>
+<li><strong>Load <code>blockscript.js</code>.</strong>Choose the file or drag it into the dotted box. Check <b>Run without sandbox</b> and click <b>Load</b>. Only do this with a copy you trust. It gives the extension access to your editor and project.</li>
+<li><strong>Keep it with the project <em>Optional</em></strong>Open <b>Settings → BlockScript → Installation</b>. Click <b>Save with this project</b>, then save the <code>.sb3</code>. Skip this step to use it just for this session.</li>
 </ol>
-</details>
-<details>
-<summary>All projects in TurboWarp Desktop</summary>
-<p>On Windows, Linux or macOS, open <b>? → Desktop Settings → Open User Data</b>. Open the highlighted folder, save your work and quit TurboWarp.</p>
-<p>Copy <code>Whole app/userscript.js</code> into that folder and restart. Leave any unrelated userscript in place. If you already have one, use the single-project option.</p>
-</details>
-<details>
-<summary>Remove BlockScript</summary>
-<p>For a single project, choose <b>Settings → BlockScript → Installation → Remove from project</b>, then save again. For Desktop, quit and delete only the <code>userscript.js</code> you copied. Restart TurboWarp.</p>
-</details>
+</div>
+<aside><a href="load.png"><img loading="lazy" width="1116" height="1062" src="load.png" alt="TurboWarp Files tab with blockscript.js selected, Run without sandbox checked and the Load button at bottom right"></a>
+<p>When you reopen a saved project, approve the extension and choose <b>Run without sandbox</b> again if prompted.</p></aside>
+</div>
+<div class="walk" id="desktop" hidden>
+<div>
+<h3>All projects in TurboWarp Desktop</h3>
+<p>For Windows, Linux and macOS. No terminal needed.</p>
+<ol>
+<li><strong>Download and extract the ZIP.</strong><a href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip">Download BlockScript v0.2.0</a>, unzip it and open the <code>Whole app</code> folder.</li>
+<li><strong>Find TurboWarp’s user data folder.</strong>In TurboWarp Desktop, click <b>?</b> in the top right. Select <b>Desktop Settings → Open User Data</b>, then open the highlighted folder.</li>
+<li><strong>Quit TurboWarp and copy the file.</strong>Save your work and fully quit the app. Copy <code>userscript.js</code> into the folder you just opened. If another userscript is already there, leave it untouched and choose <b>One project</b> instead.</li>
+<li><strong>Restart TurboWarp Desktop.</strong>Open any project. The <b>Text</b> tab should appear beside the other editor tabs.</li>
+</ol>
+</div>
+<aside><div class="filemap">
+<small>Extracted ZIP</small>
+<div class="folder">Whole app</div><code>userscript.js</code>
+<div class="transfer">↓ &nbsp; Copy into</div>
+<div class="folder">TurboWarp user data</div><code>userscript.js</code>
+</div>
+<p>Can’t find the folder? Check <a href="https://github.com/TurboWarp/desktop#advanced-customizations">TurboWarp’s folder locations</a> for your operating system.</p></aside>
+</div>
+<div class="try">
+<div><h3>Try your first script</h3>
+<p>Select a new, empty sprite. Open <b>Text</b>, paste this script and click the green flag. The sprite should say “Hello!”</p>
+<a href="guide.html">Read the porting guide</a></div>
+<div class="sample"><button id="copy" aria-live="polite">Copy</button><pre><code id="hello"><span>on flag</span> {
+    <b>say</b> <i>"Hello!"</i>
+}</code></pre></div>
+</div>
+<div class="help">
+<details><summary>I don’t see the Text tab</summary>
+<p>Look for <b>Settings → BlockScript → Show Text tab</b>. If BlockScript is missing, check the file you chose. For one project, load <code>blockscript.js</code> with <b>Run without sandbox</b>. For the whole app, check that <code>userscript.js</code> is directly inside TurboWarp’s user data folder, then quit and reopen the app.</p></details>
+<details><summary>Update BlockScript</summary>
+<p><b>One project</b> · Remove the embedded copy, save, then open the project in a fresh session and follow the one-project steps with the new ZIP.</p>
+<p><b>Whole app</b> · Quit TurboWarp, replace only the old BlockScript <code>userscript.js</code> with the new one, then restart.</p></details>
+<details><summary>Remove BlockScript</summary>
+<p><b>One project</b> · Open <b>Settings → BlockScript → Installation → Remove from project</b>. Save the .sb3 and reopen it. If you skipped saving the extension, just close the session after saving your work.</p>
+<p><b>Whole app</b> · Use <b>? → Desktop Settings → Open User Data</b>. Open the highlighted folder, quit the app and delete only the BlockScript <code>userscript.js</code> you copied. Restart TurboWarp. Projects with their own embedded copy keep it.</p></details>
+</div>
 </section>
 </main>
 <footer><span>BlockScript is an independent extension for TurboWarp.</span><a href="example.txt" download="spiral.txt">Download a Pen spiral</a>
@@ -119,6 +198,39 @@ for(const button of views) button.onclick=()=>{
   for(const other of views) other.setAttribute('aria-pressed',String(other===button))
   full.href=shot.src=button.dataset.view+'.png?v=3'
   shot.alt=(button.dataset.view==='editor'?'BlockScript code':'TurboWarp blocks')+' drawing the Mandelbrot set with Pen'
+}
+const paths=document.querySelectorAll('[data-path]')
+function selectPath(id){
+  for(const option of paths){
+    const active=option.dataset.path===id
+    option.setAttribute('aria-pressed',String(active))
+    document.getElementById(option.dataset.path).hidden=!active
+  }
+}
+for(const option of paths) option.onclick=()=>{
+  selectPath(option.dataset.path)
+  history.replaceState(null,'','#'+option.dataset.path)
+}
+function followPath(){
+  const id=location.hash.slice(1)
+  if(id==='project'||id==='desktop'){
+    selectPath(id)
+    document.querySelector('#install').scrollIntoView()
+  }
+}
+followPath()
+window.addEventListener('hashchange',followPath)
+const copy=document.querySelector('#copy')
+copy.onclick=async()=>{
+  const code=document.querySelector('#hello')
+  try{
+    await navigator.clipboard.writeText(code.textContent)
+    copy.textContent='Copied'
+  }catch{
+    window.getSelection().selectAllChildren(code)
+    copy.textContent='Text selected'
+  }
+  setTimeout(()=>copy.textContent='Copy',2000)
 }
 </script>
 </html>
