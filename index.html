@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlockScript for TurboWarp</title>
 <meta name="description" content="Write TurboWarp scripts in a text editor and switch back to blocks. Download BlockScript for a single project or TurboWarp Desktop.">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.svg?v=2">
 <style>
 *{box-sizing:border-box}
 html{color-scheme:light;scroll-padding:32px}
@@ -42,7 +42,7 @@ button{padding:5px 11px}
 }
 </style>
 <header>
-<h1><img src="icon.svg" alt="">BlockScript</h1>
+<h1><img src="icon.svg?v=2" alt="">BlockScript</h1>
 <nav><a href="#install">Install</a><a href="https://github.com/zmendless/BlockScript/blob/main/GUIDE.md">Guide</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></nav>
 </header>
 <main>
@@ -51,10 +51,10 @@ button{padding:5px 11px}
 <a class="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download v0.2.0</a>
 </div>
 <figure>
-<a id="full" href="editor.png"><img id="shot" width="2220" height="1320" src="editor.png" alt="BlockScript code drawing a spiral of blue and pink squares with the Pen extension in TurboWarp"></a>
+<a id="full" href="editor.png?v=2"><img id="shot" width="2220" height="1320" src="editor.png?v=2" alt="BlockScript code drawing the Mandelbrot set with the Pen extension in TurboWarp"></a>
 <figcaption>
 <div role="group" aria-label="View the same script as text or blocks"><button aria-pressed="true" data-view="editor">Text</button><button aria-pressed="false" data-view="blocks">Blocks</button></div>
-<a href="example.txt" download="spiral.txt">Get the Pen example</a>
+<a href="example.txt" download="spiral.txt">Download a Pen spiral</a>
 </figcaption>
 </figure>
 <section id="install">
@@ -86,8 +86,8 @@ const shot=document.querySelector('#shot'),full=document.querySelector('#full')
 const views=document.querySelectorAll('[data-view]')
 for(const button of views) button.onclick=()=>{
   for(const other of views) other.setAttribute('aria-pressed',String(other===button))
-  full.href=shot.src=button.dataset.view+'.png'
-  shot.alt=(button.dataset.view==='editor'?'BlockScript code':'TurboWarp blocks')+' drawing a spiral of blue and pink squares with Pen'
+  full.href=shot.src=button.dataset.view+'.png?v=2'
+  shot.alt=(button.dataset.view==='editor'?'BlockScript code':'TurboWarp blocks')+' drawing the Mandelbrot set with Pen'
 }
 </script>
 </html>
