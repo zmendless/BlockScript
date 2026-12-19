@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockScript for TurboWarp</title>
+<meta name="description" content="Write TurboWarp scripts in a text editor and switch back to blocks. Download BlockScript for a single project or TurboWarp Desktop.">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding:32px}
+body{margin:0 auto;padding:clamp(26px,5vw,68px) 5% 64px;max-width:1090px;color:#17181c;font:16px/1.55 system-ui,sans-serif}
+h1,h2,p,figure{margin:0}
+header,nav,figcaption,.intro,h1,.download{display:flex;align-items:center}
+header,.intro,figcaption{justify-content:space-between;gap:16px}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.055em;gap:10px;font-weight:680}
+h1 img{width:1.17em}
+nav{gap:24px;font-size:15px}
+a{color:#304bd1;text-underline-offset:4px;text-decoration-thickness:1px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.intro{margin:28px 0 32px}
+.intro p{font-size:clamp(17px,2vw,21px);line-height:1.45;letter-spacing:-.02em;color:#444850;max-width:29em}
+.download{background:#2947ce;border-radius:6px;padding:12px 19px;text-decoration:none;color:white;gap:10px;white-space:nowrap;font-size:15px;font-weight:600}
+.download:hover{background:#2039ad}
+#shot{display:block;border-radius:7px;outline:1px solid #15162120;width:100%;height:auto}
+figcaption{margin:14px 0 48px;font-size:14px;color:#595e68}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:5px 15px}
+button[aria-pressed=true]{background:#e9edff;color:#243fb8;border-radius:5px;font-weight:600}
+button:hover{text-decoration:underline}
+h2{font-size:25px;letter-spacing:-.04em;font-weight:650;margin-bottom:15px}
+details{border-top:1px solid #dddfe6;padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p,li{margin-top:9px;max-width:68ch}
+ol{padding-left:24px}
+footer{margin-top:32px;font-size:14px;color:#60646e}
+@media(max-width:680px){
+header,.intro{align-items:start;flex-direction:column}
+nav{gap:21px;font-size:14px}
+.intro{margin:24px 0}
+figcaption{margin-bottom:32px;gap:6px}
+button{padding:5px 11px}
+}
+</style>
+<header>
+<h1><img src="icon.svg" alt="">BlockScript</h1>
+<nav><a href="#install">Install</a><a href="https://github.com/zmendless/BlockScript/blob/main/GUIDE.md">Guide</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></nav>
+</header>
+<main>
+<div class="intro">
+<p>Write code in TurboWarp’s Text tab.<br>Switch back to blocks whenever you like.</p>
+<a class="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download v0.2.0</a>
+</div>
+<figure>
+<a id="full" href="editor.png"><img id="shot" width="2220" height="1320" src="editor.png" alt="BlockScript code drawing a spiral of blue and pink squares with the Pen extension in TurboWarp"></a>
+<figcaption>
+<div role="group" aria-label="View the same script as text or blocks"><button aria-pressed="true" data-view="editor">Text</button><button aria-pressed="false" data-view="blocks">Blocks</button></div>
+<a href="example.txt" download="spiral.txt">Get the Pen example</a>
+</figcaption>
+</figure>
+<section id="install">
+<h2>Install BlockScript</h2>
+<p>Extract the ZIP and choose where you want the Text tab.</p>
+<br>
+<details open>
+<summary>One project</summary>
+<ol>
+<li>In <a href="https://turbowarp.org/editor">TurboWarp</a>, open <b>Add Extension → Custom Extension → Files</b>.</li>
+<li>Choose <code>One project/blockscript.js</code>. Enable <b>Run without sandbox</b> only if you trust the file. BlockScript needs access to the editor and your project.</li>
+<li>To keep it in the project, choose <b>Settings → BlockScript → Installation → Save with this project</b> and save the .sb3. People opening it will need to approve the extension.</li>
+</ol>
+</details>
+<details>
+<summary>All projects in TurboWarp Desktop</summary>
+<p>On Windows, Linux or macOS, open <b>? → Desktop Settings → Open User Data</b>. Open the highlighted folder, save your work and quit TurboWarp.</p>
+<p>Copy <code>Whole app/userscript.js</code> into that folder and restart. Leave any unrelated userscript in place. If you already have one, use the single-project option.</p>
+</details>
+<details>
+<summary>Remove BlockScript</summary>
+<p>For a single project, choose <b>Settings → BlockScript → Installation → Remove from project</b>, then save again. For Desktop, quit and delete only the <code>userscript.js</code> you copied. Restart TurboWarp.</p>
+</details>
+</section>
+</main>
+<footer>BlockScript is an independent extension for TurboWarp.</footer>
+<script>
+const shot=document.querySelector('#shot'),full=document.querySelector('#full')
+const views=document.querySelectorAll('[data-view]')
+for(const button of views) button.onclick=()=>{
+  for(const other of views) other.setAttribute('aria-pressed',String(other===button))
+  full.href=shot.src=button.dataset.view+'.png'
+  shot.alt=(button.dataset.view==='editor'?'BlockScript code':'TurboWarp blocks')+' drawing a spiral of blue and pink squares with Pen'
+}
+</script>
+</html>

@@ -1,0 +1,18 @@
+on flag {
+    hide
+    pen.clear()
+    go to x: 0 y: 0
+    pen.setPenColorToColor("#2963eb")
+    pen.setPenSizeTo(2)
+    pen.penDown()
+
+    repeat 36 {
+        repeat 4 {
+            move 116 steps
+            turn right 90
+        }
+        pen.changePenColorParamBy("color", 0.8)
+        turn right 10
+    }
+    pen.penUp()
+}
