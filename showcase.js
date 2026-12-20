@@ -198,7 +198,7 @@ const views = document.querySelectorAll('[data-view]')
 for (const button of views) button.onclick = () => {
   for (const other of views) other.setAttribute('aria-pressed', String(other === button))
   blockSound('toggle')
-  full.href = shot.src = button.dataset.view + '.png?v=7'
+  full.href = shot.src = button.dataset.view + '.png?v=8'
   shot.alt = (button.dataset.view === 'editor' ? 'BlockScript code' : 'TurboWarp blocks') + ' drawing the Mandelbrot set with Pen'
 }
 
