@@ -2,7 +2,7 @@
 
 Write code in TurboWarp’s Text tab and switch back to blocks.
 
-[Download](https://github.com/zmendless/BlockScript/releases/latest/download/BlockScript-0.2.3.zip) · [Installation](https://zmendless.github.io/BlockScript/#install) · [Writing guide](https://zmendless.github.io/BlockScript/guide.html)
+[Download](https://github.com/zmendless/BlockScript/releases/latest/download/BlockScript-0.2.4.zip) · [Installation](https://zmendless.github.io/BlockScript/#install) · [Writing guide](https://zmendless.github.io/BlockScript/guide.html)
 
 If Text is missing next to Code on first launch, save your project and reload the page or restart Desktop. Reopen the project. For a session-only installation, load `blockscript.js` again.
 

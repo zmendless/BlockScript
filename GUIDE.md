@@ -31,6 +31,15 @@ on flag {
 }
 ```
 
+Many lines can be written the way you would guess. Each one makes exactly the same block as the usual spelling, and text made from blocks always uses the usual spelling.
+
+- Variables can use Scratch's wording: `set score to 0`, `change score by 1`.
+- Sprite values work like variables: `size = 50`, `size += 10`, `direction = 90`, `direction -= 15`, `ghost = 50`, `brightness += 10`, `volume = 80`, `pitch += 10`, `costume = "walk"`, `backdrop = "night"`. Reading `x` or `y` gives the position. A variable, input or function with the same name always wins.
+- Wording: `wait 1 seconds`, `say "Hi" for 2 seconds`, `move 10`, `turn right 90 degrees`, `go to 0, 0`, `go to (0, 0)`, `repeat 10 times`, `play sound "pop"`, `ask "Name?"`, `if on edge bounce`, `clear effects`.
+- Conditions: `=` compares like Scratch's own block, `&&`, `||` and `!` mean and, or and not, `then` and `do` may come before the brace, and `elif` or `elseif` mean `else if`.
+- Events in Scratch's words: `when green flag clicked`, `when this sprite clicked`, `when key "space" pressed`, `when I receive "start"`, `when I start as a clone`.
+- `function`, `def` and `fn` mean `func`. `pick_random`, `len` and `ceil` mean `random`, `length` and `ceiling`.
+
 To check the spelling of a block, drag one onto a spare sprite in Code. Choose the same dropdown option and plug in the same kind of input as the original. Open Text and compare the result. A detached stack appears inside `loose` and will need an event to run on the flag.
 
 ## Your first script
@@ -55,9 +64,9 @@ Write one command per line or separate commands with semicolons. Trailing semico
 
 ## Editor shortcuts and suggestions
 
-Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device. Indentation changes affect new lines without rewriting your source.
+Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device and apply to every project. Indentation changes affect new lines without rewriting your source.
 
-Enable Auto green flag to apply the selected draft and restart the whole project after your last edit. Run delay defaults to 800 ms. Enter any whole number from 100 to 60000 milliseconds. Empty drafts and compilation errors prevent automatic runs. The option starts off for each project. Leave it off for expensive renders if you prefer to run them manually.
+Enable Auto green flag to apply the selected draft and restart the whole project after your last edit. Run delay defaults to 800 ms. Enter any whole number from 100 to 60000 milliseconds. Empty drafts and compilation errors prevent automatic runs. Like the other preferences, it stays on for every project until you turn it off. Leave it off for expensive renders if you prefer to run them manually.
 
 After a typing pause (250 ms by default), the bottom bar shows errors and warnings with line numbers. Checking your draft leaves the project untouched. Fix the error and the bar updates automatically.
 
@@ -71,7 +80,7 @@ Errors are underlined in red and warnings in yellow; point at one to read it. Wa
 
 Point at a line to see the whole script or function it belongs to, drawn in your block theme, with that line's blocks outlined and a short note on what they do. Select some lines first and point inside the selection to see just their blocks. Ctrl/⌘ + Shift + O opens an outline of the scripts, functions and definitions; click one to jump to it. Shift + Alt + F tidies the indentation and blank lines.
 
-The green flag applies the selected target’s draft before running. If there is an error, fix it and press the flag again. Apply other sprites’ drafts separately. Use Ctrl/⌘ + Enter to apply without starting the project.
+The green flag applies the selected target’s draft before running. If there is an error, fix it and press the flag again. Apply other sprites’ drafts separately. Use Ctrl/⌘ + Enter to apply without starting the project, or Ctrl/⌘ + Shift + B to apply and run the green flag.
 
 ## Events and keyboard controls
 
@@ -94,7 +103,7 @@ on flag {
 }
 ```
 
-`x = 0` and `x += 5` are short for `set x to 0` and `change x by 5` (the same for `y`), unless a variable is called `x`.
+`x = 0` and `x += 5` are short for `set x to 0` and `change x by 5` (the same for `y`), unless a variable is called `x`. Scratch's own wording works for variables too: `set score to 0` and `change score by 1`.
 
 ## Variables and a click counter
 
