@@ -64,7 +64,7 @@ Write one command per line or separate commands with semicolons. Trailing semico
 
 ## Editor shortcuts and suggestions
 
-Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device and apply to every project. Indentation changes affect new lines without rewriting your source.
+Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device and apply to every project. Export project as BlockScript (.bt) saves the whole project as one text file: its extensions, the Stage and every sprite, each as the Text tab shows it, including unapplied drafts. Costumes and sounds stay in the .sb3. Indentation changes affect new lines without rewriting your source.
 
 Enable Auto green flag to apply the selected draft and restart the whole project after your last edit. Run delay defaults to 800 ms. Enter any whole number from 100 to 60000 milliseconds. Empty drafts and compilation errors prevent automatic runs. Like the other preferences, it stays on for every project until you turn it off. Leave it off for expensive renders if you prefer to run them manually.
 
