@@ -65,6 +65,12 @@ Use Ctrl + Left or Right to skip words. Hold Shift as well to select words. Ctrl
 
 Type `on f` and press Tab to insert an `on flag` script. Start typing a command or press `Ctrl + Space` to see suggestions. Use the arrow keys to choose, Tab or Enter to insert, and Tab to move between inputs. Escape closes suggestions. The defaults are 20 px and four spaces per indent. Double-click a word to select it. Drag to select text without moving it. Use Ctrl + mouse wheel or Alt + plus or minus to change font size and Alt + 0 to reset. Press F1 for this guide and Escape to close it. Alt + R reloads from blocks after confirming draft removal.
 
+Press F12 to jump to where the name under the cursor is declared. Shift + F12 lists the lines that use it. F2 selects every use of it, so typing renames them all at once; press Escape when done. These work for the variables, lists, functions, macros and inputs declared in the open text.
+
+Errors are underlined in red and warnings in yellow; point at one to read it. Warnings mark a variable nothing uses, a line after `forever` or `stop` that can never run, and a `forever` loop with no wait inside a function that runs without screen refresh, which would freeze the screen.
+
+Point at a line to see the whole script or function it belongs to, drawn in your block theme, with that line's blocks outlined and a short note on what they do. Select some lines first and point inside the selection to see just their blocks. Ctrl/⌘ + Shift + O opens an outline of the scripts, functions and definitions; click one to jump to it. Shift + Alt + F tidies the indentation and blank lines.
+
 The green flag applies the selected target’s draft before running. If there is an error, fix it and press the flag again. Apply other sprites’ drafts separately. Use Ctrl/⌘ + Enter to apply without starting the project.
 
 ## Events and keyboard controls
@@ -88,6 +94,8 @@ on flag {
 }
 ```
 
+`x = 0` and `x += 5` are short for `set x to 0` and `change x by 5` (the same for `y`), unless a variable is called `x`.
+
 ## Variables and a click counter
 
 Declare variables outside scripts. Use `=` to assign, `+=` to add and `-=` to subtract. The declaration keeps its original value during this session. Running a script can change the live value without rewriting your text. Reset it inside `on flag` if you want a fresh start every run.
@@ -110,7 +118,7 @@ on click {
 }
 ```
 
-Sprite variables belong to that sprite. Declare `var score = 0` on the Stage to share it. Sprites can then read and change score without declaring it again. Use backticks around unusual names, as in ``var `high score` = 0``. Use double quotes for literal text.
+Sprite variables belong to that sprite. Declare `var score = 0` on the Stage to share it. Sprites can then read and change score without declaring it again. Names use letters from any alphabet, digits and `_`. For a Scratch name with spaces or symbols, give the code a plain name and put the Scratch name after `named`, as in `var high_score named "high score" = 0`. Scripts then use `high_score`, and Scratch still shows high score. Use double quotes for literal text.
 
 ## Scope and starting values
 
@@ -118,9 +126,9 @@ A Stage variable is shared. A sprite variable belongs to the sprite and each clo
 
 A declaration describes stored data. If a render ends with `i` equal to 100, saving and reopening can show `var i = 100`. Put `i = 0` at the start of the calculation to reset it on every call. Reset a high score only when you mean to erase it.
 
-Use a parameter for an input. Use a sprite variable for working data shared across scripts. Use `let` inside a function for a temporary name. It compiles to sprite storage, so a name like ``var `draw.row` = 0`` can appear after conversion. Two simultaneous calls on the same sprite can overwrite that storage. Recursive calls need their own inputs or an explicit list used as a stack.
+Use a parameter for an input. Use a sprite variable for working data shared across scripts. Use `let` inside a function for a temporary name. It compiles to sprite storage, so a name like `var draw_row named "draw.row" = 0` can appear after conversion. Two simultaneous calls on the same sprite can overwrite that storage. Recursive calls need their own inputs or an explicit list used as a stack.
 
-A parameter named `x` hides a variable named `x`. In an expression, `var x` reads the hidden variable. If a variable is named `timer`, use `timer()` for the sensing reporter. Keep generated backticks around names containing spaces, punctuation or keywords. Double quotes produce a string instead.
+A parameter named `x` hides a variable named `x`. In an expression, `var x` reads the hidden variable. If a variable is named `timer`, use `timer()` for the sensing reporter. Names converted from blocks that contain spaces, punctuation or keywords get a plain code name with `named "..."` on their declaration. Double quotes produce a string instead.
 
 ## Conditions and loops
 
@@ -163,6 +171,45 @@ on flag {
 
 Use `rolls[1] = 6` to replace the first item, `delete 1 of rolls` to remove it and `insert 4 at 1 of rolls` to insert before it. Read the count with `length(rolls)` or test membership with `contains(rolls, 6)`.
 
+## Lists of structs and grids
+
+A struct groups values that belong together. A list of structs keeps one Scratch list per field (here `enemies.x`, `enemies.y` and `enemies.hp`), so it runs as fast as lists made by hand, and the item numbers always line up.
+
+```text
+struct Enemy { x, y, hp = 3 }
+list<Enemy> enemies
+
+on flag {
+    delete all of enemies
+    add Enemy(-100, 50) to enemies
+    add Enemy(100, 50, 5) to enemies
+    enemies[2].hp -= 1
+    for e in enemies {
+        say "Enemy at {e.x} has {e.hp} hp" for 1 secs
+    }
+    say length(enemies)
+}
+```
+
+`Enemy(-100, 50)` leaves out `hp`, so it gets its default, 3. `add`, `insert … at`, `delete`, `delete all of` and `enemies[i] = Enemy(…)` work on every field at once. `enemies.hp` is the whole hp list, as in `index_of(4, enemies.hp)`.
+
+A grid is a list with rows and columns, like a tile map. `list map[20][15]` holds 300 items, all 0; write `= 1` after it for another starting value. `map[x][y]` is one cell.
+
+```text
+const W = 4
+list board[W][3]
+
+on flag {
+    board[2][3] = 1
+    board[2][3] += 5
+    say board[2][3]
+}
+```
+
+## Names for values
+
+`const GRAVITY = -1` names a value; assigning to it is an error. `enum State { IDLE, RUN, JUMP }` names numbers: IDLE is 0, RUN 1 and JUMP 2. Write `JUMP = 10` to start counting from 10. Both pair well with `switch`, and those on the Stage work in every sprite.
+
 ## Port a loop over a list
 
 A common stack sets an index to 1, reads an item, then increments the index. Keep the increment inside the loop. This script should say 12. An empty list should give 0.
@@ -184,6 +231,106 @@ on flag {
 ```
 
 Use `index_of(4, samples)` to find the first matching item. It returns 2 here and 0 for a missing item. When deleting items, work backwards or keep the index still after a deletion. The next item slides into the same position. Keep large imported lists in the project and check their lengths before and after edits.
+
+## Shortcuts
+
+These shortcuts save typing. They turn into ordinary blocks, and plain blocks keep working just as well, so use whichever reads better.
+
+```text
+var score = 10
+var lives = 3
+list enemies = ["bat", "slime"]
+
+on flag {
+    score *= 2
+    lives--
+    say "Score: {score}, lives: {lives}" for 2 secs
+    for i = 10 to 0 step -5 {
+        say i for 0.5 secs
+    }
+    for enemy in enemies {
+        say "Watch out for the {enemy}!" for 1 secs
+    }
+}
+```
+
+- `"Score: {score}"` puts values inside text, using join blocks. Write `\{` for a plain `{`.
+- `*=`, `/=` and `%=` work like `+=`. `lives++` adds 1 and `lives--` subtracts 1.
+- `for i = 1 to 10 { }` counts from 1 to 10. Add `step 2` or `step -1` to count in other steps; the step is a plain number.
+- `for enemy in enemies { }` runs once for each item of a list, with `enemy` set to that item.
+- `min(a, b)`, `max(a, b)` and `clamp(x, low, high)` are built from comparisons. They read their values twice, so put a value that changes on each read, like `random(1, 6)`, in a variable first. `clamp` makes a large block, so in a loop that runs often, a plain `if` can be easier to read in Scratch.
+
+`c ? a : b` gives `a` when `c` is true and `b` otherwise, as in `say lives > 1 ? "lives" : "life"`. Scratch has no block for it, so BlockScript works it out with an if/else just before the line, keeping it in a hidden variable. That's why it can't go in a condition checked on every turn of a loop, like `wait until` or `repeat until`. Put the value in a variable inside the loop there.
+
+`do { } while condition` runs its lines once, then again while the condition is true.
+
+`match` picks the first case that equals a variable or input. A case can list several values. `else` covers the rest.
+
+```text
+var weather = "rain"
+
+on flag {
+    match weather {
+        "sun" { say "Sunglasses!" }
+        "rain", "snow" { say "Take a coat." }
+        else { say "Just go." }
+    }
+}
+```
+
+`switch` works like in C. Each case runs until `break`. A case without `break` falls through into the next one. `default` runs when no case matches. `break` must be the last line of a case, because Scratch can't leave a block early.
+
+```text
+var day = 6
+
+on flag {
+    switch day {
+        case 6, 7:
+            say "Weekend!" for 1 secs
+            break
+        case 5:
+            say "Almost..." for 1 secs
+        default:
+            say "School day" for 1 secs
+    }
+}
+```
+
+On Friday (5) this says both "Almost..." and "School day". When no case falls through, `switch` becomes plain if/else blocks, like `match`.
+
+## Comments
+
+A line starting with `//` is a comment (`#` works too). `/* … */` holds a comment of any length. A comment above a statement, or at the end of its line, becomes a Scratch comment on that block. A comment on its own, with blank lines around it, becomes a comment on the workspace. Block comments come back as `//` lines when blocks are converted to text.
+
+## Macros
+
+A macro gives a name to a value or a few statements. BlockScript puts the macro's body wherever it is used, before turning the text into blocks.
+
+```text
+var x = 3
+var y = 9
+
+macro SPEED = 5
+macro sq(v) = v * v
+macro swap(a, b) {
+    let t = a
+    a = b
+    b = t
+}
+
+on flag {
+    move SPEED * 2 steps
+    say sq(x + 1) for 1 secs
+    swap(x, y)
+    say "{x} {y}" for 1 secs
+}
+```
+
+`sq(x + 1)` gives 16. The input is calculated as a whole, never as `x + 1 * x + 1`. Macros on the Stage work in every sprite. A function's own input with the same name as a macro hides the macro inside that function.
+
+## Saving your text with the project
+
+Scratch keeps blocks, not text. When you apply text, BlockScript also keeps the text in the project, so macros, comments, shortcuts and your layout come back the next time you open it. This works only when BlockScript is saved with the project (Settings → BlockScript → Installation → Save with this project). Without that, or after the blocks are changed in the block editor, the text is rebuilt from the blocks. Macros then appear as the blocks they turned into, and shortcuts as their plain blocks.
 
 ## Messages and the Stage
 
@@ -219,7 +366,7 @@ When a port runs at the wrong speed, compare the original project’s frame rate
 
 ## Sensing, math and text
 
-Reporters give you a value to put inside another block. Some are single words like `answer`, `timer`, `mouse_x` and `x_position`. Others take inputs in parentheses.
+Reporters give you a value to put inside another block. Some are single words like `answer`, `timer`, `mouse_x` and `x_pos`. Others take inputs in parentheses.
 
 ```text
 on flag {
@@ -228,7 +375,7 @@ on flag {
     repeat until touching(edge) {
         move random(1, 10) steps
     }
-    say round(x_position)
+    say round(x_pos)
 }
 ```
 
@@ -280,7 +427,26 @@ on flag {
 }
 ```
 
-Here `double(3)` gives 6 and `positive(3)` gives true. Use `: value` for a round reporter and `: bool` for a pointed condition. Parameters are read-only. A local such as `let step = 5` becomes a shared sprite variable named after the function and local. Avoid locals in recursive functions.
+Here `double(3)` gives 6 and `positive(3)` gives true. Use `: value` for a round reporter and `: bool` for a pointed condition. Parameters are read-only. An input used as a condition, like `spin` in `if spin { }`, becomes a true/false input on its own. Write `spin: bool` only for one that is never used as a condition, for example one that is just passed along.
+
+Scratch shows a custom block's inputs among its words, like `createBall x: () y: ()`. To keep that look in Scratch, give the block text after `named`, with each input in brackets. Its definition and calls still look like ordinary functions.
+
+```text
+func createBall(x, y, radius) named "createBall x: (x) y: (y) radius: (radius)" {
+    go to x: x y: y
+    set size to radius * 10
+}
+
+on flag {
+    createBall(0, 0, 15)
+}
+```
+
+An input can have a default value, used when a call leaves it out: with `func jump(height = 10, spin = false)`, `jump()` jumps 10 and `jump(20)` jumps 20. Inputs after one with a default need one too.
+
+Block text with symbols works the same way: `func power_mod(a, b, n) named "a^b mod n (a) (b) (n)"`, called as `power_mod(2, 10, 7)`.
+
+A function on the Stage can be called from every sprite. Scratch can't call blocks in another sprite, so each sprite that calls one gets its own copy. Applying the Stage text again updates the copies in the sprites whose text was saved with the project. A sprite's own function with the same name is used in place of the Stage's.
 
 ## Worked example · Mandelbrot
 
@@ -316,7 +482,7 @@ on flag {
 
 Expect -1, then 3. For the second point the real part goes from 0 to 1, then 2, then 5. The strict `>` matters. Using `>=` would stop at 2. Save the new x value separately so both calculations use the previous coordinates.
 
-To draw the result, load Pen and test one row. Convert stage pixels to inputs with expressions like `x_position * zoom - centerX` after declaring your scale and offset. Lift the pen before moving back to the left edge. A 480 by 360 image can take over 17 million iterations. Keep the point calculation fast, use a `nowarp` outer loop and yield between rows. Leave Auto green flag off while tuning it.
+To draw the result, load Pen and test one row. Convert stage pixels to inputs with expressions like `x_pos * zoom - centerX` after declaring your scale and offset. Lift the pen before moving back to the left edge. A 480 by 360 image can take over 17 million iterations. Keep the point calculation fast, use a `nowarp` outer loop and yield between rows. Leave Auto green flag off while tuning it.
 
 ## Clones
 
@@ -342,19 +508,25 @@ Test with two clones that move at different speeds. If both change together, che
 
 ## Extensions and Pen
 
-Load Pen in TurboWarp first. In Text, use the extension ID, a dot and the block’s internal name. Put arguments in the order they appear on the block.
+Load Pen in TurboWarp first. Its blocks are written with their internal name and inputs in the order they appear on the block. `use pen` at the top lets you leave out the `pen.` before each one:
 
 ```text
+use pen
+
 on flag {
-    pen.clear()
-    pen.penDown()
+    clear()
+    penDown()
     repeat 4 {
         move 60 steps
         turn right 90
     }
-    pen.penUp()
+    penUp()
 }
 ```
+
+Without `use pen`, write `pen.clear()`. When blocks become text, every extension gets its `use` line automatically, unless one of its block names could be confused with something else (one of your functions, a BlockScript word, or another extension's block); then its blocks keep their prefix.
+
+An extension with a long or hard name can get a short one: after `use SPdisText as text`, write `text.removeAllTxt()`. Each sprite has its own `use` lines. Your functions and BlockScript's own reporters keep their names: if a function is called `clear`, `clear()` calls it, and `pen.clear()` still means the Pen block.
 
 To look up an unfamiliar block, build a small script in Code and open Text to see its spelling. The editor reads loaded extension definitions automatically. Some custom blocks may be unsupported.
 
@@ -368,11 +540,23 @@ Dropdowns can look like ordinary strings. For example, `go to mouse` selects the
 
 A custom block defined with My Blocks belongs to one target. Copy its definition with its callers. Keep the generated parameter order, boolean inputs and return shape. An extension call such as `pen.clear()` instead needs the matching extension loaded.
 
+## Calls to missing custom blocks
+
+A script copied from another sprite can call a custom block that this sprite doesn't define. Scratch keeps such a call: it does nothing, and as a value it is empty. The text declares it on one line, so the calls stay as they are:
+
+```text
+missing func getGidx(input1, input2)
+
+on flag {
+    say getGidx(1, 2)
+}
+```
+
 ## Reading generated text and fixing errors
 
 - Script positions stay hidden in Text. Arrange scripts in Code before editing.
 - `loose { move 10 steps }` is a stack without an event. Click the stack in Code to run it.
-- `#` starts a comment. Apply keeps your original source in this session, including comments and blank lines. Editing blocks directly can rebuild the text. A saved .sb3 stores Scratch blocks and current values, so keep a separate text copy for exact formatting across sessions.
+- `//` starts a comment. Apply keeps your original source in this session, including comments and blank lines. Editing blocks directly can rebuild the text. A saved .sb3 stores Scratch blocks and current values, so keep a separate text copy for exact formatting across sessions.
 - If Apply reports a line, check for a missing closing brace, quote or word. Write `move 10 steps` in full.
 - If a name is unknown, check spelling, declaration and scope. Quote messages like `say "hello"` and leave variables unquoted like `say clicks`.
 - If the underlying blocks changed, copy your draft before pressing Alt + R. Reload discards the draft. Only applied blocks are saved with the project.

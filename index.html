@@ -4,179 +4,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlockScript for TurboWarp</title>
 <meta name="description" content="Write TurboWarp scripts in a text editor and switch back to blocks. Download BlockScript for a single project or TurboWarp Desktop.">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="data:,">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Schibsted;src:url(type.woff2) format("woff2");font-weight:400 900;font-display:swap}
-*{box-sizing:border-box}
-:root{color-scheme:dark;scroll-padding:36px;--ink:#f5f7fd;--muted:#b0bbce;--rule:#272e3c;--link:#95c8ff;--accent:#70bcff}
-body{margin:0;background:#080c14;color:var(--ink);font:16px/1.55 Schibsted,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p,figure{margin:0}
-nav,figcaption,.actions,.download,footer,summary{display:flex;align-items:center}
-figcaption,footer,summary{justify-content:space-between;gap:20px}
-a{color:var(--link);text-underline-offset:4px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.intro{isolation:isolate;position:relative;margin:15px auto 0;width:min(1680px,calc(100% - 30px));border-radius:30px;overflow:hidden;text-align:center;background:#052357;padding:clamp(116px,10vw,155px) 14px clamp(68px,6vw,100px)}
-.art{position:absolute;inset:0;z-index:-2;background:url(mandelbrot.webp) center/cover}
-.intro:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#041431a6,transparent 70%),linear-gradient(transparent 60%,#02102655);z-index:-1}
-nav{position:absolute;top:25px;left:50%;transform:translateX(-50%);padding:5px;gap:2px;border-radius:50px;background:#06143473;box-shadow:inset 0 0 0 1px #ffffff38,0 4px 22px #03172b36;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-nav a,.actions a{white-space:nowrap;color:white;text-decoration:none;font-size:14px;font-weight:580;padding:7px 19px;border-radius:32px}
-nav a:hover,.actions .guide:hover{background:#ffffff29}
-h1{font-size:clamp(52px,10vw,148px);line-height:1;letter-spacing:-.052em;padding-right:.06em;font-weight:800;color:white;text-shadow:0 6px 30px #031a4c42}
-.intro p{margin:20px auto 26px;max-width:36ch;line-height:1.4;font-size:clamp(17px,1.6vw,22px);font-weight:510;letter-spacing:-.022em;color:white;text-wrap:balance}
-.actions{justify-content:center;gap:10px}
-.actions a{padding:13px 22px;font-size:15px}
-.actions .download{color:#071936;background:white;gap:9px;font-weight:700;box-shadow:0 4px 16px #02102a33}
-.actions .guide{background:#08193870;box-shadow:inset 0 0 0 1px #fff6;backdrop-filter:blur(12px)}
-.actions a:hover{transform:translateY(-2px)}
-figure,footer{margin:0 auto;width:min(1060px,91%)}
-figure{margin-top:44px}
-#full,#shot{display:block;border-radius:17px;width:100%;height:auto}
-#full{cursor:zoom-in;outline:1px solid #ffffff24;box-shadow:0 24px 70px #0004}
-figcaption{margin:0 0 14px;font-size:14px;color:var(--muted)}
-.switch{display:flex;gap:2px;padding:4px;border-radius:30px;background:#171e2b}
-button{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:none;border:0;padding:6px 20px;border-radius:26px}
-button[aria-pressed=true]{background:#364661;color:white}
-button:hover{color:white}
+<link rel="preload" href="fonts/cascadia-code-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=11">
+<script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches){const r=document.documentElement;r.classList.add("motion")
+// Typed intro on a plain visit only; never let it hide the page for long.
+if(!location.hash&&!scrollY){r.classList.add("is-intro");setTimeout(()=>r.classList.remove("is-intro"),4000)}}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="block" viewBox="0 0 56 28"><path d="M4 0h5l3 3h8l3-3h29a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H23l-3 3h-8l-3-3H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14"/> <path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10"/> <path d="M7 17 17 7"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><svg class="lucide lucide-blocks" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/> <rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><svg class="lucide lucide-file-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 12.5 8 15l2 2.5"/> <path d="m14 12.5 2 2.5-2 2.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><svg class="lucide lucide-flag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><svg class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><svg class="lucide lucide-keyboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 8h.01"/> <path d="M12 12h.01"/> <path d="M14 8h.01"/> <path d="M16 12h.01"/> <path d="M18 8h.01"/> <path d="M6 8h.01"/> <path d="M7 16h10"/> <path d="M8 12h.01"/> <rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2"/> <line x1="8" x2="16" y1="21" y2="21"/> <line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><svg class="lucide lucide-pencil-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 21h8"/> <path d="m15 5 4 4"/> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-square-terminal" viewBox="0 0 24 24"><svg class="lucide lucide-square-terminal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m7 11 2-2-2-2"/> <path d="M11 13h4"/> <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><svg class="lucide lucide-volume-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/> <path d="M16 9a5 5 0 0 1 0 6"/> <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><svg class="lucide lucide-volume-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/> <path d="m16.5 14.5 5-5"/> <path d="m16.5 9.5 5 5"/></symbol>
+<symbol id="i-wand-sparkles" viewBox="0 0 24 24"><svg class="lucide lucide-wand-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/> <path d="m14 7 3 3"/> <path d="M5 6v4"/> <path d="M19 14v4"/> <path d="M10 2v2"/> <path d="M7 8H3"/> <path d="M21 16h-4"/> <path d="M11 3H9"/></symbol>
+</defs></svg>
 
-h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;font-weight:770;line-height:1.1}
-#install>p{margin:14px 0 32px;color:var(--muted)}
-details{border-top:1px solid var(--rule);padding:20px 0}
-details:last-child{border-bottom:1px solid var(--rule)}
-summary{font-weight:590;cursor:pointer;font-size:19px;letter-spacing:-.025em;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:22px/1 system-ui;color:var(--muted)}
-details[open] summary:after{content:"−"}
-details p,li{margin-top:12px;max-width:68ch;color:var(--muted)}
-b{font-weight:600;color:var(--ink)}
-code{font-size:.91em;overflow-wrap:anywhere}
-ol{padding-left:24px}
-li{padding-left:5px}
-footer{padding-bottom:36px;font-size:14px;color:var(--muted);flex-wrap:wrap}
-@media(prefers-reduced-motion:no-preference){
-.art{animation:drift 1.6s cubic-bezier(.2,.72,.2,1)}
-.actions a,button,nav a{transition:background .18s,transform .2s}
-@keyframes drift{from{transform:scale(1.11)}}
-}
-@media(max-width:650px){
-.intro{margin-top:8px;width:calc(100% - 16px);border-radius:22px;padding:128px 8px 71px}
-h1{font-size:15vw}
-.intro p{max-width:29ch;margin:18px auto 24px;font-size:16px}
-.actions{gap:7px}
-.actions a{font-size:13px;padding:12px 14px}
-nav a{padding:6px 10px;font-size:13px}
-figure{margin-top:28px;width:94%}
-#full,#shot{border-radius:10px}
+<header class="top">
+<a class="brand" href="./" aria-label="BlockScript home"><svg class="logo" viewBox="-1 -1 128.03 58" width="128" height="58" aria-hidden="true"><path d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 122.0234375 a 4,4 0 0,1 4,4 v 40 a 4,4 0 0,1 -4,4 H 48 c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z" fill="#16b6c9" stroke="#0e8b9c"/><text x="27.5625" y="26" text-anchor="middle" dominant-baseline="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" text-rendering="geometricPrecision" letter-spacing="0" fill="#fff">Block</text><path d="m 55.125,8 m 16,0 H 102.0234375 a 16 16 0 0 1 0 32 H 71.125 a 16 16 0 0 1 0 -32 z" fill="#fff" stroke="#0e8b9c"/><text x="86.57421875" y="26" text-anchor="middle" dominant-baseline="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" text-rendering="geometricPrecision" letter-spacing="0" fill="#575e75">Script</text></svg></a>
+<nav aria-label="Main"><a href="#features"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-blocks"/></svg>Features</a><a href="#install"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>Install</a><a href="guide.html"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-book-open"/></svg>Guide</a><a href="https://github.com/zmendless/BlockScript"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><button id="sound" class="sound" aria-pressed="true" aria-label="Sound effects"><svg class="i on" width="18" height="18" aria-hidden="true"><use href="#i-volume-2"/></svg><svg class="i off" width="18" height="18" aria-hidden="true"><use href="#i-volume-x"/></svg></button></nav>
+</header>
 
-figcaption{font-size:13px;gap:6px}
-button{padding:5px 13px}
-footer{gap:10px}
-}
-#install{margin:96px auto 80px;width:min(1060px,90%)}
-#install>h2,#install>p{text-align:center;text-wrap:balance}
-#install>p{margin-bottom:22px}
-.paths{width:fit-content;margin:0 auto 48px;font-size:15px}
-.paths button{padding:10px 24px;color:var(--muted)}
-.paths button[aria-pressed=true]{background:#335a8e;color:white}
-.walk:not([hidden]),.try{display:grid;grid-template-columns:1.24fr 1fr;gap:7%;align-items:center}
-.walk h3,.try h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.15;margin:0}
-.walk p,.try p{color:var(--muted);margin:10px 0}
-.walk ol{padding:0;list-style:none;counter-reset:steps;margin:32px 0 0}
-.walk li{position:relative;margin:0 0 25px;padding:0 0 0 48px;counter-increment:steps}
-.walk li:last-child{margin-bottom:0}
-.walk li:before{content:counter(steps);position:absolute;left:0;top:-2px;display:grid;place-items:center;background:#132742;color:#a6d1ff;border:1px solid #234269;width:31px;height:31px;border-radius:50%;font-size:15px;font-weight:650}
-.walk strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
-.walk em{font-size:13px;color:var(--muted);margin-left:6px;font-style:normal;font-weight:450}
-.walk code,.help code{color:#c0dcff}
-aside img{width:100%;height:auto;display:block;border-radius:12px}
-.walk aside p{font-size:14px;margin:16px 0 0}
-.filemap,.sample{border:1px solid #2b3c52;border-radius:16px;background:#0e1725;padding:clamp(20px,3vw,38px)}
-.filemap small,.transfer{color:var(--muted);font-size:14px}
-.folder{margin:12px 0;font-weight:650}
-.folder:before{content:"";display:inline-block;width:21px;height:15px;border-radius:2px;background:#72aeef;box-shadow:-3px -5px 0 -3px #72aeef;margin-right:12px}
-.filemap code{margin-left:10px;border-left:1px solid #506985;padding-left:22px}
-.transfer{margin:24px 0 14px;padding-top:20px;border-top:1px solid var(--rule)}
-.try{margin:66px 0 48px;padding-top:54px;border-top:1px solid var(--rule)}
-.sample{position:relative;background:#121314}
-#copy{position:absolute;right:12px;top:12px;font-size:13px;background:#273243;padding:5px 12px}
-pre{margin:0;font:18px/1.65 monospace;color:#ffdf75}
-pre span,pre i{color:#92caff;font-style:normal}
-pre b{color:#e6dda2;font-weight:400}
-.help{max-width:810px;margin:auto}
-@media(max-width:800px){
-.walk:not([hidden]),.try{grid-template-columns:1fr;gap:26px}
-.walk aside{max-width:460px;margin:auto}
-#install{margin:64px auto 54px}
-.paths{margin-bottom:32px}
-.paths button{padding:9px 16px}
-.walk li{padding-left:41px}
-.walk strong{font-size:17px}
-.try{margin:44px 0 24px;padding-top:38px}
-}
-</style>
 <main>
-<div class="intro">
-<div class="art" aria-hidden="true"></div>
-<nav><a href="#preview">Preview</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/zmendless/BlockScript">GitHub</a></nav>
-<h1>BlockScript</h1>
-<p>Write code in TurboWarp and switch between text and blocks.</p>
-<div class="actions"><a class="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download v0.2.0</a><a class="guide" href="#install">How to install</a></div>
+<section class="hero" data-stage>
+<h1 class="mark"><span class="sr">BlockScript</span><svg class="word-block" viewBox="-1 -1 128.03 58" aria-hidden="true"><!-- Real TurboWarp render of a My Blocks call, func block(text) named "Block (text)" with "Script" as its input. Geometry copied from scratch-blocks. -->
+<path d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 122.0234375 a 4,4 0 0,1 4,4 v 40 a 4,4 0 0,1 -4,4 H 48 c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z" fill="#16b6c9" stroke="#0e8b9c"/>
+<text x="27.5625" y="26" text-anchor="middle" dominant-baseline="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" text-rendering="geometricPrecision" fill="#fff">Block</text>
+<path d="m 55.125,8 m 16,0 H 102.0234375 a 16 16 0 0 1 0 32 H 71.125 a 16 16 0 0 1 0 -32 z" fill="#fff" stroke="#0e8b9c"/>
+<text class="typed" x="86.57421875" y="26" text-anchor="middle" dominant-baseline="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" text-rendering="geometricPrecision" fill="#575e75">Script</text><rect class="bcaret" x="70" y="17" width="1.4" height="18" rx=".7" fill="#575e75"/></svg></h1>
+<p class="lede">A Text tab for TurboWarp. Type your scripts, and they show up in Code as normal Scratch blocks.</p>
+<div class="actions">
+<a class="btn primary" data-sound="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.2/BlockScript-0.2.2.zip"><svg class="i" width="19" height="19" aria-hidden="true"><use href="#i-download"/></svg>Download v0.2.2</a>
+<a class="btn" href="guide.html"><svg class="i" width="19" height="19" aria-hidden="true"><use href="#i-book-open"/></svg>Read the guide</a>
 </div>
+</section>
+
+<section class="demo" aria-label="The same script as text and as blocks">
+<div class="pane source">
+<div class="tabbar"><span class="tab"><b>&lt;/&gt;</b> Text</span><button id="duplicate" class="icon-btn" aria-label="Copy script"><svg class="i" width="17" height="17" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<pre id="script" class="code" aria-label="BlockScript source"></pre>
+</div>
+<div class="pane result">
+<div class="tabbar"><span class="tab"><svg width="22" height="11" aria-hidden="true"><use href="#block" fill="#ffab19"/></svg> Code</span><span class="hint"><span class="by-pointer">Point at a line to see its block</span><span class="by-touch">Tap a line</span></span></div>
+<div class="canvas"><div class="stack-wrap"><img id="stack" src="stacks/098492573f39.png" width="666" height="842" alt="TurboWarp blocks for Walk a square"><span id="mark" class="block-mark" hidden></span></div></div>
+</div>
+</section>
+<div class="examples" role="group" aria-label="Example scripts">
+<button aria-pressed="true" data-example="0">Walk a square</button><button aria-pressed="false" data-example="1">Find the mouse</button><button aria-pressed="false" data-example="2">Draw with Pen</button>
+</div>
+
+<section id="features" class="section">
+<h2><svg class="chip" width="56" height="28" aria-hidden="true"><use href="#block" fill="#9966ff"/></svg>Inside the Text tab</h2>
+<div class="editor-tour">
+<div class="pane mock" aria-hidden="true">
+<div class="tabbar"><span class="tab"><b>&lt;/&gt;</b> Text</span></div>
+<pre class="code"><span class="ln">1</span><span class="k">var</span> <mark>score</mark> <span class="o">=</span> <span class="n">0</span>
+<span class="ln">2</span>
+<span class="ln">3</span><span class="k">on</span> <span class="e">flag</span> <span class="br">{</span>
+<span class="ln">4</span><span class="ws">····</span><mark>score</mark> <span class="o">+=</span> <span class="n">1</span><i class="pin p2"></i>
+<span class="ln">5</span><span class="ws">····</span><span class="k">repeat</span> <span class="n">4</span> <span class="br">{</span>
+<span class="ln">6</span><span class="ws">········</span><u>moev</u> <span class="n">50</span> <span class="c">steps</span><i class="pin p3"></i>
+<span class="ln">7</span><span class="ws">····</span><span class="br">}</span>
+<span class="ln">8</span><span class="br">}</span>
+<span class="ln">9</span>
+<span class="ln">10</span><span class="k">on</span> f<span class="caret"></span><i class="pin p1"></i>
+<span class="ln"> </span><span class="popup"><span class="sel"><span class="k">on</span> <span class="e">flag</span> <span class="br">{ }</span></span></span></pre>
+</div>
+<ol class="tour">
+<li><span class="badge p1"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-wand-sparkles"/></svg></span><div><h3>Complete a command <kbd>Tab</kbd></h3><p>Type <code>on f</code> and press Tab to insert a green flag script. Press Tab again to move between inputs.</p></div></li>
+<li><span class="badge p2"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-pencil-line"/></svg></span><div><h3>Rename every use <kbd>F2</kbd></h3><p>Place the cursor on a variable and press F2 to edit all its uses in the open text at once.</p></div></li>
+<li><span class="badge p3"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-triangle-alert"/></svg></span><div><h3>Catch mistakes early</h3><p>Errors appear as you type. Hover over an underline for details before applying your changes.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section views">
+<h2><svg class="chip" width="56" height="28" aria-hidden="true"><use href="#block" fill="#0fbd8c"/></svg>One project, two views</h2>
+<p class="intro">Switch between the Pen script and its blocks to see how it draws the Mandelbrot set.</p>
 <figure id="preview">
 <figcaption>
-<div class="switch" role="group" aria-label="View the same script as text or blocks"><button aria-pressed="true" data-view="editor">Text</button><button aria-pressed="false" data-view="blocks">Blocks</button></div>
-<span>Mandelbrot set</span>
+<div class="switch" role="group" aria-label="View the same script as text or blocks"><button aria-pressed="true" data-view="editor"><svg class="i" width="17" height="17" aria-hidden="true"><use href="#i-square-terminal"/></svg>Text</button><button aria-pressed="false" data-view="blocks"><svg class="i" width="17" height="17" aria-hidden="true"><use href="#i-blocks"/></svg>Blocks</button></div>
+<span>Mandelbrot set · Pen<span class="swipe"> · swipe to see the stage</span></span>
 </figcaption>
-<a id="full" href="editor.png?v=3"><img id="shot" width="2480" height="1320" src="editor.png?v=3" alt="BlockScript code drawing the Mandelbrot set with the Pen extension in TurboWarp"></a>
+<a id="full" href="editor.png?v=7"><img id="shot" width="2480" height="1320" src="editor.png?v=7" loading="lazy" alt="BlockScript code drawing the Mandelbrot set with the Pen extension in the TurboWarp Text tab"></a>
 </figure>
-<section id="install">
-<h2>Install BlockScript</h2>
-<p>Choose where you want the Text tab. Both options use the same ZIP.</p>
+</section>
+
+<section id="install" class="section">
+<h2><svg class="chip" width="56" height="28" aria-hidden="true"><use href="#block" fill="#ffbf00"/></svg>Install BlockScript</h2>
+<p class="intro">Choose where you want the Text tab. Both options use the same ZIP.</p>
 <div class="switch paths" role="group" aria-label="Installation type">
-<button data-path="project" aria-pressed="true" aria-controls="project">One project</button>
-<button data-path="desktop" aria-pressed="false" aria-controls="desktop">Whole app</button>
+<button data-path="project" aria-pressed="true" aria-controls="project"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-file-code"/></svg>One project</button>
+<button data-path="desktop" aria-pressed="false" aria-controls="desktop"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-monitor"/></svg>Whole app</button>
 </div>
+
 <div class="walk" id="project">
 <div>
 <h3>One project</h3>
-<p>Use this in the browser or in TurboWarp Desktop.</p>
-<ol>
-<li><strong>Download and extract the ZIP.</strong><a href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip">Download BlockScript v0.2.0</a>, unzip it and open the <code>One project</code> folder.</li>
+<p class="where">Use this in the browser or in TurboWarp Desktop.</p>
+<ol class="stack-steps">
+<li><strong>Download and extract the ZIP.</strong><a class="inline-dl" data-sound="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.2/BlockScript-0.2.2.zip"><svg class="i" width="15" height="15" aria-hidden="true"><use href="#i-download"/></svg>Download BlockScript v0.2.2</a>, unzip it and open the <code>One project</code> folder.</li>
 <li><strong>Open your project in TurboWarp.</strong>Click <b>Add Extension</b> in the lower left of the <a href="https://turbowarp.org/editor" target="_blank" rel="noopener">editor</a>. Choose <b>Custom Extension</b>, then <b>Files</b>.</li>
 <li><strong>Load <code>blockscript.js</code>.</strong>Choose the file or drag it into the dotted box. Check <b>Run without sandbox</b> and click <b>Load</b>. Only do this with a copy you trust. It gives the extension access to your editor and project.</li>
-<li><strong>Keep it with the project <em>Optional</em></strong>Open <b>Settings → BlockScript → Installation</b>. Click <b>Save with this project</b>, then save the <code>.sb3</code>. Skip this step to use it just for this session.</li>
+<li class="optional"><strong>Keep it with the project <em>Optional</em></strong>Open <b>Settings → BlockScript → Installation</b>. Click <b>Save with this project</b>, then save the <code>.sb3</code>. Skip this step to use it just for this session.</li>
 </ol>
 </div>
-<aside><a href="load.png"><img loading="lazy" width="1116" height="1062" src="load.png" alt="TurboWarp Files tab with blockscript.js selected, Run without sandbox checked and the Load button at bottom right"></a>
+<aside class="side"><a href="load.png"><img loading="lazy" width="1116" height="1062" src="load.png" alt="TurboWarp Files tab with blockscript.js selected, Run without sandbox checked and the Load button at bottom right"></a>
 <p>When you reopen a saved project, approve the extension and choose <b>Run without sandbox</b> again if prompted.</p></aside>
 </div>
+
 <div class="walk" id="desktop" hidden>
 <div>
 <h3>All projects in TurboWarp Desktop</h3>
-<p>For Windows, Linux and macOS. No terminal needed.</p>
-<ol>
-<li><strong>Download and extract the ZIP.</strong><a href="https://github.com/zmendless/BlockScript/releases/download/v0.2.0/BlockScript-0.2.0.zip">Download BlockScript v0.2.0</a>, unzip it and open the <code>Whole app</code> folder.</li>
+<p class="where">For Windows, Linux and macOS. No terminal needed.</p>
+<ol class="stack-steps">
+<li><strong>Download and extract the ZIP.</strong><a class="inline-dl" data-sound="download" href="https://github.com/zmendless/BlockScript/releases/download/v0.2.2/BlockScript-0.2.2.zip"><svg class="i" width="15" height="15" aria-hidden="true"><use href="#i-download"/></svg>Download BlockScript v0.2.2</a>, unzip it and open the <code>Whole app</code> folder.</li>
 <li><strong>Find TurboWarp’s user data folder.</strong>In TurboWarp Desktop, click <b>?</b> in the top right. Select <b>Desktop Settings → Open User Data</b>, then open the highlighted folder.</li>
 <li><strong>Quit TurboWarp and copy the file.</strong>Save your work and fully quit the app. Copy <code>userscript.js</code> into the folder you just opened. If another userscript is already there, leave it untouched and choose <b>One project</b> instead.</li>
-<li><strong>Restart TurboWarp Desktop.</strong>Open any project. The <b>Text</b> tab should appear beside the other editor tabs.</li>
+<li><strong>Restart TurboWarp Desktop.</strong>Open any project. The <b>Text</b> tab should appear next to <b>Code</b> on the left.</li>
 </ol>
 </div>
-<aside><div class="filemap">
+<aside class="side"><div class="filemap">
 <small>Extracted ZIP</small>
-<div class="folder">Whole app</div><code>userscript.js</code>
-<div class="transfer">↓ &nbsp; Copy into</div>
-<div class="folder">TurboWarp user data</div><code>userscript.js</code>
+<div class="folder"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-folder"/></svg>Whole app</div><code>userscript.js</code>
+<div class="transfer"><svg class="i" width="15" height="15" aria-hidden="true"><use href="#i-arrow-down"/></svg>Copy into</div>
+<div class="folder"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-folder"/></svg>TurboWarp user data</div><code>userscript.js</code>
 </div>
 <p>Can’t find the folder? Check <a href="https://github.com/TurboWarp/desktop#advanced-customizations">TurboWarp’s folder locations</a> for your operating system.</p></aside>
 </div>
+
+<div class="note"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+<p><strong>No Text tab on first launch?</strong> Save your work, then reload the page or restart TurboWarp Desktop. Reopen your project and look for <b>Text</b> next to <b>Code</b> on the left. If you chose a single session, load <code>blockscript.js</code> again.</p>
+</div>
+
 <div class="try">
 <div><h3>Try your first script</h3>
 <p>Select a new, empty sprite. Open <b>Text</b>, paste this script and click the green flag. The sprite should say “Hello!”</p>
-<a href="guide.html">Read the porting guide</a></div>
-<div class="sample"><button id="copy" aria-live="polite">Copy</button><pre><code id="hello"><span>on flag</span> {
-    <b>say</b> <i>"Hello!"</i>
-}</code></pre></div>
+<a class="arrow-link" href="guide.html">Read the porting guide<svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+<div class="pane sample"><div class="tabbar"><span class="tab"><b>&lt;/&gt;</b> Text</span><button id="copy" class="icon-btn" aria-live="polite"><svg class="i" width="17" height="17" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<pre class="code"><code id="hello"><span class="k">on</span> <span class="e">flag</span> <span class="br">{</span>
+<span class="ws">····</span><span class="c">say</span> <span class="s">"Hello!"</span>
+<span class="br">}</span></code></pre></div>
 </div>
+
 <div class="help">
 <details><summary>I don’t see the Text tab</summary>
 <p>Look for <b>Settings → BlockScript → Show Text tab</b>. If BlockScript is missing, check the file you chose. For one project, load <code>blockscript.js</code> with <b>Run without sandbox</b>. For the whole app, check that <code>userscript.js</code> is directly inside TurboWarp’s user data folder, then quit and reopen the app.</p></details>
@@ -189,48 +175,8 @@ pre b{color:#e6dda2;font-weight:400}
 </div>
 </section>
 </main>
-<footer><span>BlockScript is an independent extension for TurboWarp.</span><a href="example.txt" download="spiral.txt">Download a Pen spiral</a>
-</footer>
-<script>
-const shot=document.querySelector('#shot'),full=document.querySelector('#full')
-const views=document.querySelectorAll('[data-view]')
-for(const button of views) button.onclick=()=>{
-  for(const other of views) other.setAttribute('aria-pressed',String(other===button))
-  full.href=shot.src=button.dataset.view+'.png?v=3'
-  shot.alt=(button.dataset.view==='editor'?'BlockScript code':'TurboWarp blocks')+' drawing the Mandelbrot set with Pen'
-}
-const paths=document.querySelectorAll('[data-path]')
-function selectPath(id){
-  for(const option of paths){
-    const active=option.dataset.path===id
-    option.setAttribute('aria-pressed',String(active))
-    document.getElementById(option.dataset.path).hidden=!active
-  }
-}
-for(const option of paths) option.onclick=()=>{
-  selectPath(option.dataset.path)
-  history.replaceState(null,'','#'+option.dataset.path)
-}
-function followPath(){
-  const id=location.hash.slice(1)
-  if(id==='project'||id==='desktop'){
-    selectPath(id)
-    document.querySelector('#install').scrollIntoView()
-  }
-}
-followPath()
-window.addEventListener('hashchange',followPath)
-const copy=document.querySelector('#copy')
-copy.onclick=async()=>{
-  const code=document.querySelector('#hello')
-  try{
-    await navigator.clipboard.writeText(code.textContent)
-    copy.textContent='Copied'
-  }catch{
-    window.getSelection().selectAllChildren(code)
-    copy.textContent='Text selected'
-  }
-  setTimeout(()=>copy.textContent='Copy',2000)
-}
-</script>
+
+<footer class="foot"><span>BlockScript is an independent extension. It is not affiliated with Scratch or TurboWarp.</span><a class="arrow-link" href="example.txt" download="spiral.txt"><svg class="i" width="15" height="15" aria-hidden="true"><use href="#i-download"/></svg>Download a Pen spiral</a></footer>
+<script src="sounds.js?v=11"></script>
+<script src="showcase.js?v=13"></script>
 </html>
