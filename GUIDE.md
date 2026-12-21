@@ -255,7 +255,7 @@ on flag {
     score *= 2
     lives--
     say "Score: {score}, lives: {lives}" for 2 secs
-    for i = 10 to 0 step -5 {
+    for i = 1 to 3 {
         say i for 0.5 secs
     }
     for enemy in enemies {
@@ -266,7 +266,7 @@ on flag {
 
 - `"Score: {score}"` puts values inside text, using join blocks. Write `\{` for a plain `{`.
 - `*=`, `/=` and `%=` work like `+=`. `lives++` adds 1 and `lives--` subtracts 1.
-- `for i = 1 to 10 { }` counts from 1 to 10. Add `step 2` or `step -1` to count in other steps; the step is a plain number.
+- `for i = 1 to 10 { }` counts up by 1 from 1 to 10. To count down or in other steps, use a C-style loop: `for (var i = 10; i >= 0; i -= 5) { }`.
 - `for enemy in enemies { }` runs once for each item of a list, with `enemy` set to that item.
 - `min(a, b)`, `max(a, b)` and `clamp(x, low, high)` are built from comparisons. They read their values twice, so put a value that changes on each read, like `random(1, 6)`, in a variable first. `clamp` makes a large block, so in a loop that runs often, a plain `if` can be easier to read in Scratch.
 
@@ -390,6 +390,14 @@ on flag {
 ```
 
 Use `+ - * / %` for arithmetic. The remainder operator `%` makes `7 % 3` equal 1. Try `abs(-5)`, `sqrt(81)`, `letter(1, "cat")`, `length("cat")`, `distance_to(mouse)` or `touching("Sprite2")`.
+
+Scratch can point at a sprite or the mouse, but not at a spot on the stage. BlockScript adds these for points:
+
+- `look at 100, 50` turns the sprite to face the point (100, 50). It's one `point in direction` block with the direction worked out inside it.
+- `distance_to(100, 50)` is how far away that point is. With one value, `distance_to(mouse)` is still Scratch's own block.
+- `atan2(y, x)` is the angle of the point (x, y) in degrees, from -180 to 180, measured from the right and turning anticlockwise, as in most languages. Scratch directions start at the top and turn clockwise; `look at` handles that for you.
+
+Like `min`, these read their values twice, so put something like `random(1, 6)` in a variable first.
 
 ## Costumes, effects and sounds
 
