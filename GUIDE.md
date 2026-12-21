@@ -38,6 +38,7 @@ Many lines can be written the way you would guess. Each one makes exactly the sa
 - Wording: `wait 1 seconds`, `say "Hi" for 2 seconds`, `move 10`, `turn right 90 degrees`, `go to 0, 0`, `go to (0, 0)`, `repeat 10 times`, `play sound "pop"`, `ask "Name?"`, `if on edge bounce`, `clear effects`.
 - Conditions: `=` compares like Scratch's own block, `&&`, `||` and `!` mean and, or and not, `then` and `do` may come before the brace, and `elif` or `elseif` mean `else if`.
 - Events in Scratch's words: `when green flag clicked`, `when this sprite clicked`, `when key "space" pressed`, `when I receive "start"`, `when I start as a clone`.
+- C and JavaScript loops: `for (var i = 0; i < 10; i++) { }`, and `var x = 1` inside code makes a local like `let`.
 - `function`, `def` and `fn` mean `func`. `pick_random`, `len` and `ceil` mean `random`, `length` and `ceiling`.
 
 To check the spelling of a block, drag one onto a spare sprite in Code. Choose the same dropdown option and plug in the same kind of input as the original. Open Text and compare the result. A detached stack appears inside `loose` and will need an event to run on the flag.
@@ -64,7 +65,7 @@ Write one command per line or separate commands with semicolons. Trailing semico
 
 ## Editor shortcuts and suggestions
 
-Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device and apply to every project. Export project as BlockScript (.bt) saves the whole project as one text file: its extensions, the Stage and every sprite, each as the Text tab shows it, including unapplied drafts. Costumes and sounds stay in the .sb3. Indentation changes affect new lines without rewriting your source.
+Open Settings → BlockScript in TurboWarp or use the gear in the bottom right to adjust font size, indentation, whitespace dots and line wrapping. Expand Appearance, Typing and suggestions, or Cursor and motion for more options. Reset preferences restores the defaults. Preferences are saved on this device and apply to every project. Export project as BlockScript (.bt) saves the whole project as one text file: its extensions, the Stage and every sprite, each as the Text tab shows it, including unapplied drafts. Costumes and sounds stay in the .sb3. Import BlockScript file (.bt) does the reverse: it checks the whole file first and changes nothing if any line has an error, then asks before replacing the code of the Stage and each sprite named in the file. Sprites the project doesn't have are listed and skipped. Indentation changes affect new lines without rewriting your source.
 
 Enable Auto green flag to apply the selected draft and restart the whole project after your last edit. Run delay defaults to 800 ms. Enter any whole number from 100 to 60000 milliseconds. Empty drafts and compilation errors prevent automatic runs. Like the other preferences, it stays on for every project until you turn it off. Leave it off for expensive renders if you prefer to run them manually.
 
@@ -76,7 +77,7 @@ Type `on f` and press Tab to insert an `on flag` script. Start typing a command 
 
 Press F12 to jump to where the name under the cursor is declared. Shift + F12 lists the lines that use it. F2 selects every use of it, so typing renames them all at once; press Escape when done. These work for the variables, lists, functions, macros and inputs declared in the open text.
 
-Errors are underlined in red and warnings in yellow; point at one to read it. Warnings mark a variable nothing uses, a line after `forever` or `stop` that can never run, and a `forever` loop with no wait inside a function that runs without screen refresh, which would freeze the screen.
+Errors are underlined in red and warnings in yellow; point at one to read it. Warnings mark a variable nothing uses, a line after `forever` or `stop` that can never run, and three things that hang the screen in a function that runs without screen refresh, where TurboWarp only redraws about every half second: a `forever` loop, a waiting block such as `wait` or `say … for … secs`, and a loop whose condition nothing inside it changes. Add `nowarp` after the function's inputs to fix any of them.
 
 Point at a line to see the whole script or function it belongs to, drawn in your block theme, with that line's blocks outlined and a short note on what they do. Select some lines first and point inside the selection to see just their blocks. Ctrl/⌘ + Shift + O opens an outline of the scripts, functions and definitions; click one to jump to it. Shift + Alt + F tidies the indentation and blank lines.
 
@@ -273,7 +274,7 @@ on flag {
 
 `do { } while condition` runs its lines once, then again while the condition is true.
 
-`match` picks the first case that equals a variable or input. A case can list several values. `else` covers the rest.
+`match` picks the first case that equals a variable or input. A case can list several values. `else` covers the rest. A ported project's `if … else if` chain that compares one variable to plain values, three cases or more, opens as a `match`. It still builds exactly the same blocks.
 
 ```text
 var weather = "rain"
